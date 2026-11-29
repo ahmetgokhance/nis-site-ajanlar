@@ -94,3 +94,21 @@ def test_classify_keeps_only_listed_titles():
         def complete_json(self, prompt, system=""):
             return {"topics": [{"title": "Lego", "niche_en": "lego"}, {"title": "Uydurma", "niche_en": "x"}]}
     assert [t["title"] for t in ts.classify(["Lego", "Olaf Scholz"], "Almanca", Fake())] == ["Lego"]
+
+
+def test_tool_words_cover_all_languages():
+    m = mr.load_market(include_discovered=False)
+    assert set(m["languages"]) <= set(mr.TOOL_WORDS)
+    assert all(len(v) == 7 for v in mr.TOOL_WORDS.values())
+
+
+def test_report_tool_section(tmp_path, monkeypatch):
+    m = mr.load_market(include_discovered=False)
+    monkeypatch.setattr(mr, "DATA", tmp_path)
+    base = dict(breadth=50, pageviews=10000, gap=0.5, monetization=2, seed="x", samples=[], wiki_title="X",
+                wiki_len=1, wiki_len_en=2, group="g")
+    rows = [dict(base, lang="es", niche="excel", tool_breadth=40, tool_samples=["excel plantilla"]),
+            dict(base, lang="de", niche="excel", tool_breadth=10, tool_samples=["excel vorlage"])]
+    mr.write_report(mr.score(rows, m), rows, m)
+    rep = (tmp_path / "market" / "report.md").read_text(encoding="utf-8")
+    assert "Makale dışı fırsat" in rep and "excel plantilla" in rep

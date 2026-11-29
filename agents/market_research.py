@@ -124,6 +124,33 @@ def probes(seed: str, lang: str, words: dict) -> list[str]:
     return q
 
 
+# Araç / şablon / hesaplayıcı türü arama niyeti: makale dışı site fırsatlarını ölçer
+TOOL_WORDS = {
+    "en": ["online", "free", "template", "calculator", "generator", "converter", "download"],
+    "es": ["online", "gratis", "plantilla", "calculadora", "generador", "convertidor", "descargar"],
+    "de": ["online", "kostenlos", "vorlage", "rechner", "generator", "konverter", "download"],
+    "fr": ["en ligne", "gratuit", "modèle", "calculateur", "générateur", "convertisseur", "télécharger"],
+    "pt": ["online", "grátis", "modelo", "calculadora", "gerador", "conversor", "baixar"],
+    "it": ["online", "gratis", "modello", "calcolatore", "generatore", "convertitore", "scaricare"],
+    "nl": ["online", "gratis", "sjabloon", "berekenen", "generator", "converter", "downloaden"],
+    "pl": ["online", "za darmo", "szablon", "kalkulator", "generator", "konwerter", "pobierz"],
+    "ja": ["無料", "テンプレート", "計算", "ツール", "変換", "ダウンロード", "オンライン"],
+    "tr": ["online", "ücretsiz", "şablon", "hesaplama", "oluşturucu", "dönüştürücü", "indir"],
+}
+
+
+def tool_demand(seed: str, lang: str, pause: float) -> tuple[int, list[str]]:
+    """Konu için araç/şablon/hesaplayıcı aramalarının sayısı ve örnekleri."""
+    found: set[str] = set()
+    for w in TOOL_WORDS.get(lang, TOOL_WORDS["en"]):
+        try:
+            found.update(autocomplete(f"{seed} {w}", lang))
+        except RuntimeError as e:
+            log.warning("otomatik tamamlama: %s", e)
+        time.sleep(pause)
+    return len(found), sorted(found)
+
+
 def breadth(seed: str, lang: str, words: dict, pause: float) -> tuple[int, list[str]]:
     found: set[str] = set()
     for q in probes(seed, lang, words):
@@ -242,6 +269,15 @@ def run(m: dict | None = None, llm: LLM | None = None, langs: list[str] | None =
                               "samples": sugg[:12], "date": dt.date.today().isoformat()}
                 s.update({"öneri": br, "görüntülenme": pv, "açık": cache[key]["gap"]})
             _save(cache_path, cache)
+        # Makale dışı site türleri için araç niyeti (önbellekte eksikse)
+        for n in m["niches"]:
+            rec = cache.get(f"{lang}|{n['key']}")
+            if rec and "tool_breadth" not in rec:
+                with activity.step("market_researcher", "Araç/şablon talebi ölçüldü", niş=n["key"], dil=lang) as s:
+                    rec["tool_breadth"], tools = tool_demand(rec["seed"], lang, pause)
+                    rec["tool_samples"] = tools[:12]
+                    s["araç_araması"] = rec["tool_breadth"]
+                _save(cache_path, cache)
 
     rows = [v for k, v in cache.items() if not k.startswith("_") and v["lang"] in langs]
     ranked = score(rows, m)
@@ -294,6 +330,20 @@ def write_report(ranked: list[dict], rows: list[dict], m: dict) -> None:
         if r["niche"] not in seen:
             seen.add(r["niche"])
             lines.append(f"| {r['niche']} | {L[r['lang']]['name']} | {r['value']} |")
+    tool_rows = [r for r in ranked if r.get("tool_breadth")]
+    if tool_rows:
+        top_tb = max(r["tool_breadth"] for r in tool_rows) or 1
+        for r in tool_rows:
+            r["tool_value"] = round(100 * r["tool_breadth"] / top_tb * L[r["lang"]]["rpm_index"] / max(
+                v["rpm_index"] for k, v in L.items() if k != "en"))
+        tool_rows.sort(key=lambda r: r["tool_value"], reverse=True)
+        lines += ["", "## Makale dışı fırsat: araç, şablon, hesaplayıcı (ilk 15)", "",
+                  "İnsanların bu konuda \"şablon, hesaplayıcı, dönüştürücü, ücretsiz indir\" gibi aradığı farklı sorgu sayısı. "
+                  "Yüksekse ücretsiz araç veya şablon kütüphanesi sitesi de kurulabilir.", "",
+                  "| # | Niş | Dil | Araç değeri | Araç araması | Örnekler |", "| --- | --- | --- | --- | --- | --- |"]
+        for i, r in enumerate(tool_rows[:15], 1):
+            lines.append(f"| {i} | {r['niche']} | {L[r['lang']]['name']} | {r['tool_value']} | {r['tool_breadth']} | "
+                         + "; ".join(r.get("tool_samples", [])[:4]) + " |")
     lines += ["", "## İlk 10 çiftte örnek aramalar", ""]
     for r in ranked[:10]:
         lines.append(f"**{r['niche']} ({r['lang']}, tohum: {r['seed']}):** " + "; ".join(r["samples"][:8]))
