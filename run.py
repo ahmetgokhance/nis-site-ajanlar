@@ -1,6 +1,7 @@
 """Komut satırı: python run.py <komut>
 
   niche-research   Niş Araştırmacı: aday nişleri puanlar, data/niche_report.md yazar
+  market-research  Pazar Araştırmacı: niş x dil matrisini ölçer, data/market/report.md yazar
   choose-niche     Strateji Direktörü: raporun en iyisini seçer, site adı önerir
   plan             Anahtar Kelime Analisti: içerik takvimi üretir
   daily            Günlük üretim ve yayın hattı
@@ -12,12 +13,13 @@ import os
 import sys
 from pathlib import Path
 
-from agents import activity, keyword_analyst, niche_researcher, pipeline, router, status, strategy
+from agents import activity, keyword_analyst, market_research, niche_researcher, pipeline, router, status, strategy
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 
 COMMANDS = {
     "niche-research": ("Niş araştırması", lambda: niche_researcher.run()),
+    "market-research": ("Niş x dil pazar araştırması", lambda: market_research.run()),
     "choose-niche": ("Niş ve site adı seçimi", lambda: strategy.choose_niche()),
     "plan": ("İçerik takvimi", lambda: keyword_analyst.plan()),
     "daily": ("Günlük yayın", lambda: pipeline.run_daily()),

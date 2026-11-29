@@ -31,6 +31,7 @@ MAX_EVENTS = 800        # tek çalışmada tutulan olay sayısı
 AGENTS = {
     "strategy": "Strateji Direktörü",
     "niche_researcher": "Niş Araştırmacı",
+    "market_researcher": "Pazar Araştırmacı",
     "keyword_analyst": "Anahtar Kelime Analisti",
     "source_researcher": "Kaynak Araştırmacı",
     "writer": "Yazar",

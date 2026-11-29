@@ -1,0 +1,76 @@
+# Kapsamlı niş x dil araştırması (agents/market_research.py)
+# Talep: Google otomatik tamamlama + Wikipedia görüntülenme. Açık: hedef dil makalesi / İngilizce makale.
+# rpm_index: dilin ana ülkelerinde reklam değerinin ABD'ye oranı (ABD = 1).
+#   İki bağımsız kaynağın ortalaması, ülkeler okuyucu payına göre harmanlandı:
+#   SR Zone AdSense CPC tablosu (2025 etiketli) ve Dynamoi YouTube RPM (Kas 2025 - Kas 2026).
+#   ABD web sitesi RPM'i 10-25 $ varsayılarak dil RPM'i = rpm_index x [10, 25].
+us_rpm_usd: [10, 25]
+languages:
+  en: {name: İngilizce, rpm_index: 0.7, words: {prefix: ["how to", "what is", "best"], suffix: ["for beginners", "tutorial", "vs"]}, note: "referans dil; rekabet çok yüksek"}
+  es: {name: İspanyolca, rpm_index: 0.18, words: {prefix: ["cómo", "qué es", "mejor"], suffix: ["para principiantes", "tutorial", "vs"]}}
+  de: {name: Almanca, rpm_index: 0.38, words: {prefix: ["wie", "was ist", "beste"], suffix: ["für anfänger", "anleitung", "vs"]}}
+  fr: {name: Fransızca, rpm_index: 0.28, words: {prefix: ["comment", "qu'est-ce que", "meilleur"], suffix: ["pour débutant", "tutoriel", "vs"]}}
+  pt: {name: Portekizce, rpm_index: 0.13, words: {prefix: ["como", "o que é", "melhor"], suffix: ["para iniciantes", "tutorial", "vs"]}}
+  it: {name: İtalyanca, rpm_index: 0.2, words: {prefix: ["come", "cos'è", "migliore"], suffix: ["per principianti", "guida", "vs"]}}
+  nl: {name: Hollandaca, rpm_index: 0.42, words: {prefix: ["hoe", "wat is", "beste"], suffix: ["voor beginners", "handleiding", "vs"]}}
+  pl: {name: Lehçe, rpm_index: 0.085, words: {prefix: ["jak", "co to", "najlepszy"], suffix: ["dla początkujących", "poradnik", "vs"]}}
+  ja: {name: Japonca, rpm_index: 0.36, words: {prefix: [], suffix: ["とは", "使い方", "おすすめ", "初心者", "方法", "やり方"]}}
+  tr: {name: Türkçe, rpm_index: 0.055, words: {prefix: ["nasıl", "nedir", "en iyi"], suffix: ["nasıl yapılır", "dersleri", "vs"]}}
+
+# Aday nişler. monetization: 1 düşük, 2 orta, 3 yüksek (affiliate ürün + satılabilir dijital ürün/şablon potansiyeli).
+# wiki_en: İngilizce Vikipedi başlığı; diğer dillerdeki karşılığı dil bağlantılarından otomatik bulunur.
+niches:
+  - {key: excel, en: "excel", wiki_en: "Microsoft Excel", monetization: 3, group: yazılım}
+  - {key: google_sheets, en: "google sheets", wiki_en: "Google Sheets", monetization: 2, group: yazılım}
+  - {key: word, en: "microsoft word", wiki_en: "Microsoft Word", monetization: 2, group: yazılım}
+  - {key: powerpoint, en: "powerpoint", wiki_en: "Microsoft PowerPoint", monetization: 2, group: yazılım}
+  - {key: power_bi, en: "power bi", wiki_en: "Microsoft Power BI", monetization: 3, group: yazılım}
+  - {key: photoshop, en: "photoshop", wiki_en: "Adobe Photoshop", monetization: 3, group: yazılım}
+  - {key: canva, en: "canva", wiki_en: "Canva", monetization: 2, group: yazılım}
+  - {key: wordpress, en: "wordpress", wiki_en: "WordPress", monetization: 3, group: yazılım}
+  - {key: python, en: "python", wiki_en: "Python (programming language)", monetization: 3, group: yazılım}
+  - {key: sql, en: "sql", wiki_en: "SQL", monetization: 3, group: yazılım}
+  - {key: autocad, en: "autocad", wiki_en: "AutoCAD", monetization: 3, group: yazılım}
+  - {key: blender, en: "blender", wiki_en: "Blender (software)", monetization: 2, group: yazılım}
+  - {key: davinci, en: "davinci resolve", wiki_en: "DaVinci Resolve", monetization: 2, group: yazılım}
+  - {key: notion, en: "notion", wiki_en: "Notion (productivity software)", monetization: 2, group: yazılım}
+  - {key: linux, en: "linux", wiki_en: "Linux", monetization: 2, group: yazılım}
+  - {key: raspberry_pi, en: "raspberry pi", wiki_en: "Raspberry Pi", monetization: 3, group: teknoloji}
+  - {key: printing_3d, en: "3d printing", wiki_en: "3D printing", monetization: 3, group: teknoloji}
+  - {key: home_automation, en: "home automation", wiki_en: "Home automation", monetization: 3, group: teknoloji}
+  - {key: photography, en: "photography", wiki_en: "Photography", monetization: 3, group: hobi}
+  - {key: chess, en: "chess", wiki_en: "Chess", monetization: 2, group: hobi}
+  - {key: crochet, en: "crochet", wiki_en: "Crochet", monetization: 2, group: el işi}
+  - {key: knitting, en: "knitting", wiki_en: "Knitting", monetization: 2, group: el işi}
+  - {key: sewing, en: "sewing", wiki_en: "Sewing", monetization: 3, group: el işi}
+  - {key: woodworking, en: "woodworking", wiki_en: "Woodworking", monetization: 3, group: el işi}
+  - {key: watercolor, en: "watercolor", wiki_en: "Watercolor painting", monetization: 2, group: el işi}
+  - {key: drawing, en: "drawing", wiki_en: "Drawing", monetization: 2, group: el işi}
+  - {key: houseplants, en: "houseplants", wiki_en: "Houseplant", monetization: 2, group: ev-bahçe}
+  - {key: bonsai, en: "bonsai", wiki_en: "Bonsai", monetization: 2, group: ev-bahçe}
+  - {key: fishkeeping, en: "aquarium fish", wiki_en: "Fishkeeping", monetization: 3, group: ev-bahçe}
+  - {key: coffee, en: "coffee brewing", wiki_en: "Coffee preparation", monetization: 3, group: yemek}
+  - {key: sourdough, en: "sourdough", wiki_en: "Sourdough", monetization: 2, group: yemek}
+  - {key: homebrewing, en: "homebrewing", wiki_en: "Homebrewing", monetization: 3, group: yemek}
+  - {key: guitar, en: "guitar", wiki_en: "Guitar", monetization: 3, group: müzik}
+  - {key: piano, en: "piano", wiki_en: "Piano", monetization: 2, group: müzik}
+  - {key: astronomy, en: "amateur astronomy", wiki_en: "Amateur astronomy", monetization: 3, group: hobi}
+  - {key: fishing, en: "fishing", wiki_en: "Fishing", monetization: 3, group: doğa}
+  - {key: camping, en: "camping", wiki_en: "Camping", monetization: 3, group: doğa}
+  - {key: hiking, en: "hiking", wiki_en: "Hiking", monetization: 2, group: doğa}
+  - {key: birdwatching, en: "birdwatching", wiki_en: "Birdwatching", monetization: 2, group: doğa}
+  - {key: rubiks, en: "rubik's cube", wiki_en: "Rubik's Cube", monetization: 1, group: hobi}
+
+# Trafik tahmini (çapraz dil kıyası). Açıkça varsayım; raporda öyle yazılır.
+#   konu_trafiği/ay = Vikipedi aylık görüntülenme x wiki_multiplier
+#     (insanların "nasıl yapılır" aramalarının çoğu Vikipedi'ye değil bloglara gider)
+#   12. ay site trafiği = konu_trafiği x capture (yeni bir sitenin alabileceği pay)
+#   İngilizce aynı konu kıyas olarak gösterilir: hedef dildeki talep İngilizcenin yüzde kaçı.
+traffic_model:
+  wiki_multiplier: [5, 20]
+  capture_12m: [0.01, 0.04]
+  pages_per_visit: 1.5
+
+settings:
+  autocomplete_pause: 1.0     # saniye; Google'ı yormamak için
+  pageview_days: 90
