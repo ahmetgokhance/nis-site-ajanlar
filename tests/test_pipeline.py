@@ -1,0 +1,47 @@
+"""Uçtan uca hat testi: ağ ve LLM sahte, WordPress yok."""
+import json
+
+from agents import core, pipeline, source_researcher
+
+
+class FakeLLM:
+    def available(self):
+        return [1]
+
+    def complete(self, prompt, system="", json_mode=False, temperature=0.7):
+        if json_mode:
+            if '"facts"' in prompt:
+                return json.dumps({"facts": ["Los bonsáis necesitan luz indirecta"], "gaps": []})
+            if '"score"' in prompt:
+                return json.dumps({"score": 8.5, "issues": []})
+            if "meta_title" in prompt:
+                return json.dumps({"meta_title": "Bonsái: guía", "meta_description": "Todo sobre el riego."})
+        if "Escribe un artículo" in prompt:
+            return "## Riego\n" + "palabra " * 1300 + "\n[IMAGEN: un bonsái]\n## Preguntas frecuentes\n### ¿Cuándo?\nYa."
+        return "bonsai watering"
+
+    def complete_json(self, prompt, system=""):
+        return json.loads(self.complete(prompt, system, json_mode=True))
+
+
+def test_daily_pipeline_without_wordpress(tmp_path, monkeypatch):
+    monkeypatch.setattr(core, "DATA", tmp_path)
+    monkeypatch.setattr(pipeline, "LLM", type("L", (), {"from_config": staticmethod(lambda cfg: FakeLLM())}))
+    monkeypatch.setattr(source_researcher, "wiki_search", lambda q, lang, n=3: [{"title": "Bonsai"}])
+    monkeypatch.setattr(source_researcher, "wiki_extract", lambda t, lang, chars=6000: "Bonsai text")
+    for k in ("WP_URL", "WP_USER", "WP_APP_PASSWORD"):
+        monkeypatch.delenv(k, raising=False)
+    qpath = tmp_path / "queue.json"
+    monkeypatch.setattr(pipeline, "Queue", lambda: core.Queue(qpath))
+    q = core.Queue(qpath)
+    q.add(core.Article(slug="regar-bonsai", title="Cómo regar un bonsái", keyword="regar bonsái"))
+    q.save()
+
+    stats = pipeline.run_daily()
+
+    art = core.Queue(qpath).items[0]
+    assert stats["produced"] == 1
+    assert art.status == "approved"
+    assert art.sources and art.sources[0]["license"] == "CC BY-SA 4.0"
+    assert art.images[0]["role"] == "cover" and "pollinations" in art.images[0]["source_url"]
+    assert art.meta_title == "Bonsái: guía"

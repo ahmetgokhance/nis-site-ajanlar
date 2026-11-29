@@ -1,0 +1,58 @@
+name: Günlük yayın
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 7,15 * * *"   # günde iki kez; günlük limit config'te
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-writes
+  cancel-in-progress: false
+
+env:
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+  OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+  WP_URL: ${{ secrets.WP_URL }}
+  WP_USER: ${{ secrets.WP_USER }}
+  WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+  ADSENSE_CLIENT: ${{ secrets.ADSENSE_CLIENT }}
+  ADSENSE_SLOT_INARTICLE: ${{ secrets.ADSENSE_SLOT_INARTICLE }}
+  TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+  TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+
+jobs:
+  publish:
+    # LLM anahtarı yoksa hiçbir şey yapma (kurulum tamamlanana kadar)
+    if: ${{ vars.PIPELINE_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Takvim boşsa Anahtar Kelime Analisti
+        run: |
+          python - <<'PY'
+          from agents.core import Queue
+          import subprocess, sys
+          q = Queue()
+          if len(q.by_status("planned")) + len(q.by_status("researched")) < 10:
+              subprocess.run([sys.executable, "run.py", "plan"], check=True)
+          PY
+      - name: Üretim ve yayın hattı
+        run: python run.py daily
+      - name: Kuyruğu kaydet
+        if: always()
+        run: |
+          git config user.name "nis-site-ajanlar"
+          git config user.email "actions@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "Günlük yayın: kuyruk güncellendi"
+          git pull --rebase && git push
