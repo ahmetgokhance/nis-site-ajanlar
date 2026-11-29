@@ -132,3 +132,12 @@ def test_run_skips_failing_candidate(tmp_path, monkeypatch):
     monkeypatch.setattr(niche_researcher.time, "sleep", lambda s: None)
     rows = niche_researcher.run(cfg)
     assert len(rows) == 1 and (tmp_path / "niche_report.md").exists()
+
+
+def test_pick_gemini_model():
+    from agents.core import pick_gemini_model
+    names = ["gemini-2.5-flash-lite", "gemini-3.0-flash", "gemini-3.1-flash-preview", "gemini-3.0-pro",
+             "gemini-3.0-flash-image", "text-embedding-004"]
+    assert pick_gemini_model(names, "gemini-2.5-flash") == "gemini-3.0-flash"
+    assert pick_gemini_model(names + ["gemini-2.5-flash"], "gemini-2.5-flash") == "gemini-2.5-flash"
+    assert pick_gemini_model(["gemini-3.1-flash-preview"], "x") == "gemini-3.1-flash-preview"

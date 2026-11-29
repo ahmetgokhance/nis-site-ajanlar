@@ -97,8 +97,21 @@ class LLM:
         text = self.complete(prompt, system, json_mode=True, temperature=0.3)
         return parse_json(text)
 
+    def _gemini_model(self, p) -> str:
+        """config'teki model yoksa (Google eski modelleri kapatır) mevcut en yeni Flash modelini seçer."""
+        if p.get("_resolved"):
+            return p["_resolved"]
+        r = requests.get("https://generativelanguage.googleapis.com/v1beta/models",
+                         params={"key": os.environ[p["env_key"]], "pageSize": 1000}, timeout=30)
+        r.raise_for_status()
+        names = [m["name"].removeprefix("models/") for m in r.json().get("models", [])
+                 if "generateContent" in m.get("supportedGenerationMethods", [])]
+        p["_resolved"] = pick_gemini_model(names, p.get("model", ""))
+        log.info("Gemini modeli: %s", p["_resolved"])
+        return p["_resolved"]
+
     def _call_gemini(self, p, prompt, system, json_mode, temperature):
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{p['model']}:generateContent"
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{self._gemini_model(p)}:generateContent"
         body: dict = {
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {"temperature": temperature},
@@ -126,6 +139,21 @@ class LLM:
 
     def _call_openrouter(self, p, *a):
         return self._openai_compatible("https://openrouter.ai/api/v1/chat/completions", p, *a)
+
+
+def pick_gemini_model(names: list[str], preferred: str) -> str:
+    if preferred in names:
+        return preferred
+    bad = ("lite", "image", "tts", "audio", "live", "embedding", "thinking", "exp", "learnlm", "gemma")
+    flash = [n for n in names if "flash" in n and not any(b in n for b in bad)]
+    stable = [n for n in flash if "preview" not in n] or flash
+    if not stable:
+        raise LLMUnavailable("Gemini'de uygun Flash modeli bulunamadı")
+
+    def version(n: str):
+        m = re.search(r"gemini-(\d+(?:\.\d+)?)", n)
+        return (float(m.group(1)) if m else 0.0, "latest" in n, -len(n))
+    return max(stable, key=version)
 
 
 def parse_json(text: str) -> Any:

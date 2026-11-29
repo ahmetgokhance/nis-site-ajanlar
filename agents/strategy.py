@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import json
 
-from .core import DATA, LLM, load_config, log, save_config
+from .core import DATA, LLM, LLMUnavailable, load_config, log, save_config
 
 SYSTEM = "Eres el director de estrategia de una editorial digital. Respondes solo en JSON."
 
@@ -18,14 +18,19 @@ def choose_niche(cfg: dict | None = None, llm: LLM | None = None) -> dict:
     choice = top[0]
     names: list[str] = []
     llm = llm or LLM.from_config(cfg)
+    out = {}
     if llm.available():
-        out = llm.complete_json(
+        try:
+            out = llm.complete_json(
             "Estos son los 5 mejores nichos según datos de demanda y brecha de contenido:\n"
             + json.dumps(top, ensure_ascii=False)
             + "\nElige el mejor para un sitio de contenido monetizado con AdSense y afiliados "
               "(profundidad para 200+ artículos, productos afiliables, no YMYL). "
               'Devuelve {"niche": "...", "reason": "...", "site_names": ["5 nombres de marca cortos, '
               'pronunciables, sin guiones"]}', SYSTEM)
+        except LLMUnavailable as e:
+            log.warning("LLM yok, en yüksek puanlı niş seçiliyor: %s", e)
+    if out:
         choice = next((r for r in top if r["niche"] == out.get("niche")), choice)
         names = out.get("site_names", [])
     cfg["site"]["niche"] = choice["niche"]
