@@ -92,18 +92,18 @@
    "camping",
    "camping and campsite",
    "camping cabopino cómo llegar",
+   "camping california",
    "camping cerca de mi",
    "camping chairs",
-   "camping chicago",
    "camping como armar",
    "camping como italia",
    "camping como se pronuncia",
    "camping cómo llegar",
    "camping cómo se escribe",
    "camping cómo se llama",
-   "camping illinois",
    "camping mejor valorados",
-   "camping mejor valorados andalucia"
+   "camping mejor valorados andalucia",
+   "camping mejor valorados cataluña"
   ],
   "score": 75.5
  },
@@ -463,9 +463,9 @@
   "en": "fishkeeping",
   "breadth": 30,
   "pageviews_90d": 781,
-  "wiki_len_target": 13815,
+  "wiki_len_target": 14011,
   "wiki_len_source": 54556,
-  "gap": 0.747,
+  "gap": 0.743,
   "sample_queries": [
    "acuario de peces",
    "acuario de peces angel",
@@ -483,7 +483,7 @@
    "acuario para peces de agua salada",
    "acuario para peces de colores"
   ],
-  "score": 53.7
+  "score": 53.6
  },
  {
   "niche": "pan casero",

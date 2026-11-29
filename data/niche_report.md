@@ -23,7 +23,7 @@ Puan = %35 talep hacmi (Wikipedia görüntülenme) + %30 talep genişliği (Goog
 | 15 | fotografía | 60.3 | 102 | 13,956 | %16 |
 | 16 | raspberry pi | 60.1 | 55 | 9,905 | %53 |
 | 17 | cuidado de gatos | 54.0 | 23 | 111,018 | %38 |
-| 18 | acuario de peces | 53.7 | 30 | 781 | %75 |
+| 18 | acuario de peces | 53.6 | 30 | 781 | %74 |
 | 19 | pan casero | 50.9 | 88 | 12,397 | %0 |
 | 20 | aves de jardín | 50.7 | 12 | 661 | %81 |
 | 21 | café en casa | 50.1 | 68 | 52,753 | %0 |
@@ -45,6 +45,6 @@ Puan = %35 talep hacmi (Wikipedia görüntülenme) + %30 talep genişliği (Goog
 
 **costura:** alta costura qué es; alta costura vs alta moda; alta costura vs fast fashion; alta costura y pret a porter; coser de costura cómo se escribe; coser o costurar; costura; costura como hacer; costura como se dice en ingles; costura en ingles
 
-**camping:** camping; camping and campsite; camping cabopino cómo llegar; camping cerca de mi; camping chairs; camping chicago; camping como armar; camping como italia; camping como se pronuncia; camping cómo llegar
+**camping:** camping; camping and campsite; camping cabopino cómo llegar; camping california; camping cerca de mi; camping chairs; camping como armar; camping como italia; camping como se pronuncia; camping cómo llegar
 
 **linux:** como linux funciona; cuando sale linux 7; cuando sale linux mint 22.3; cuando sale linux mint 23; cuando salio linux mint; cuándo aparece linux a 60 b 90 c 80; gnu en linux; linux; linux como descargar; linux como es
