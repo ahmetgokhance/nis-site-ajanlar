@@ -6,6 +6,7 @@ ilgilendiriyorsa her birine ayrı mesaj gider; ajanlar işi yapıp panoya cevap 
 from __future__ import annotations
 
 import json
+import re
 
 from . import bus
 from .core import LLM, Article, Queue, load_config, log, save_config, slugify
@@ -16,6 +17,8 @@ SYSTEM = "Sen bir yayıncılık şirketinin operasyon yöneticisisin. Sadece JSO
 CONFIG_PATHS = {
     "limits.posts_per_day": int, "limits.min_words": int, "limits.max_words": int,
     "limits.min_quality_score": float, "site.niche": str, "site.name": str, "site.country": str,
+    "site.tagline": str, "design.primary": str, "design.accent": str, "design.background": str,
+    "design.text": str, "design.font": str,
 }
 
 
@@ -26,7 +29,9 @@ def set_config(cfg: dict, path: str, value) -> str:
     value = CONFIG_PATHS[path](value)
     if path == "limits.posts_per_day":
         value = max(1, min(value, cfg["limits"]["max_posts_per_day"]))
-    cfg[sect][key] = value
+    if sect == "design" and key != "font" and not re.fullmatch(r"#[0-9a-fA-F]{6}", str(value)):
+        return f"{path}: renk #RRGGBB biçiminde olmalı"
+    cfg.setdefault(sect, {})[key] = value
     return f"{path} = {value}"
 
 

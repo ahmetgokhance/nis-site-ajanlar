@@ -20,6 +20,7 @@ AGENTS = {
     "niche_researcher": "Niş Araştırmacı",
     "market_researcher": "Pazar Araştırmacı",
     "topic_scout": "Konu Kaşifi",
+    "site_setup": "Site Kurulum ve Tasarım",
     "keyword_analyst": "Anahtar Kelime Analisti",
     "source_researcher": "Kaynak Araştırmacı",
     "writer": "Yazar",
