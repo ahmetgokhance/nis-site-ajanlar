@@ -46,6 +46,15 @@ Yazılar İngilizceden çevrilmez. Olgu notlarından doğrudan İspanyolca yazı
 
 Hiçbir otomatik sistem %100 hatasız metni garanti edemez. Bu katmanlar hatayı en aza indirmek ve metnin ana dilde yazılmış gibi okunmasını sağlamak içindir.
 
+## İzleme paneli
+
+Her çalışmada ajanlar ne yaptıklarını adım adım `data/runs/` klasörüne yazar (hangi ajan, hangi yazı, puan, süre, hata). Bunu iki yerden takip edebilirsiniz:
+
+- **Web paneli** (`docs/index.html`, ücretsiz GitHub Pages): canlı "şu an ne çalışıyor", 14 ajanın son işi, tüm geçmiş (adım adım zaman çizelgesi ve terminal görünümü), yazılar ve niş raporu. Açmak için bir kez: **Settings > Pages > Build and deployment > Source: Deploy from a branch**, Branch: `main`, klasör: `/docs`, **Save**. Birkaç dakika sonra adres: `https://<kullanıcı>.github.io/nis-site-ajanlar/`
+- **Terminal**: `git pull` sonra `python run.py durum` (son 10 çalışma) veya `python run.py durum <id>` (bir çalışmanın tüm adımları).
+
+Not: repo herkese açık olduğu için panel adresi de herkese açıktır (zaten repodaki verileri gösterir; şifre veya anahtar içermez).
+
 ## Kurulum (bir kez)
 
 GitHub reposunda **Settings > Secrets and variables > Actions**:

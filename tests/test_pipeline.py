@@ -51,3 +51,19 @@ def test_daily_pipeline_without_wordpress(tmp_path, monkeypatch):
     assert art.meta_title == "Bonsái: guía"
     msgs = bus._load()
     assert {(m["from"], m["to"]) for m in msgs} >= {("writer", "native_editor"), ("seo", "publisher")}
+
+
+def test_daily_pipeline_records_agent_steps(tmp_path, monkeypatch):
+    from agents import activity
+    test_daily_pipeline_without_wordpress(tmp_path, monkeypatch)  # kayıtsız çalışma da sorunsuz
+    q = core.Queue(tmp_path / "queue.json")
+    q.add(core.Article(slug="podar-bonsai", title="Cómo podar un bonsái", keyword="podar bonsái"))
+    q.save()
+    with activity.run("daily", "Günlük yayın") as r:
+        pipeline.run_daily()
+    agents = [s["agent"] for s in r.data["steps"]]
+    # önce bekleyen onaylı yazı (WordPress yok, atlandı), sonra yeni yazı uçtan uca
+    assert agents == ["publisher", "source_researcher", "writer", "native_editor", "editor", "compliance", "image_designer", "seo", "publisher"]
+    assert r.data["steps"][4]["details"]["puan"] == 8.5
+    assert r.data["steps"][-1]["status"] == "skipped"
+    assert r.data["summary"]["üretilen"] == 1

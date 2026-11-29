@@ -5,27 +5,33 @@
   plan             Anahtar Kelime Analisti: içerik takvimi üretir
   daily            Günlük üretim ve yayın hattı
   instruction      Talimat Yönlendirici: ISSUE_TITLE / ISSUE_BODY ortam değişkenlerinden talimatı uygular
+  durum [N|id]     Terminalde son N çalışmayı (varsayılan 10) ya da bir çalışmanın adımlarını gösterir
 """
 import logging
 import os
 import sys
 from pathlib import Path
 
-from agents import keyword_analyst, niche_researcher, pipeline, router, strategy
+from agents import activity, keyword_analyst, niche_researcher, pipeline, router, status, strategy
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 
 COMMANDS = {
-    "niche-research": lambda: niche_researcher.run(),
-    "choose-niche": lambda: strategy.choose_niche(),
-    "plan": lambda: keyword_analyst.plan(),
-    "daily": lambda: pipeline.run_daily(),
-    "instruction": lambda: Path(os.environ.get("REPLY_FILE", "reply.md")).write_text(
-        router.handle(os.environ.get("ISSUE_TITLE", ""), os.environ.get("ISSUE_BODY", "")), encoding="utf-8"),
+    "niche-research": ("Niş araştırması", lambda: niche_researcher.run()),
+    "choose-niche": ("Niş ve site adı seçimi", lambda: strategy.choose_niche()),
+    "plan": ("İçerik takvimi", lambda: keyword_analyst.plan()),
+    "daily": ("Günlük yayın", lambda: pipeline.run_daily()),
+    "instruction": ("Talimat", lambda: Path(os.environ.get("REPLY_FILE", "reply.md")).write_text(
+        router.handle(os.environ.get("ISSUE_TITLE", ""), os.environ.get("ISSUE_BODY", "")), encoding="utf-8")),
 }
 
 if __name__ == "__main__":
+    if len(sys.argv) >= 2 and sys.argv[1] == "durum":
+        status.main(sys.argv[2:])
+        sys.exit(0)
     if len(sys.argv) != 2 or sys.argv[1] not in COMMANDS:
         print(__doc__)
         sys.exit(2)
-    COMMANDS[sys.argv[1]]()
+    title, fn = COMMANDS[sys.argv[1]]
+    with activity.run(sys.argv[1], title):
+        fn()

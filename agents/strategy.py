@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 
+from . import activity
 from .core import DATA, LLM, LLMUnavailable, load_config, log, save_config
 
 SYSTEM = "Eres el director de estrategia de una editorial digital. Respondes solo en JSON."
@@ -17,8 +18,8 @@ def choose_niche(cfg: dict | None = None, llm: LLM | None = None) -> dict:
     top = report[:5]
     choice = top[0]
     names: list[str] = []
+    out: dict = {}
     llm = llm or LLM.from_config(cfg)
-    out = {}
     if llm.available():
         try:
             out = llm.complete_json(
@@ -33,6 +34,10 @@ def choose_niche(cfg: dict | None = None, llm: LLM | None = None) -> dict:
     if out:
         choice = next((r for r in top if r["niche"] == out.get("niche")), choice)
         names = out.get("site_names", [])
+    with activity.step("strategy", "Niş ve site adı seçildi", niş=choice["niche"]) as s:
+        s["gerekçe"] = out.get("reason", "") if llm.available() else "LLM yok; en yüksek puanlı niş seçildi"
+        s["site_adı_önerileri"] = names
+    activity.summary(seçilen_niş=choice["niche"], site_adı=names[0] if names else "")
     cfg["site"]["niche"] = choice["niche"]
     if names and not cfg["site"]["name"]:
         cfg["site"]["name"] = names[0]
