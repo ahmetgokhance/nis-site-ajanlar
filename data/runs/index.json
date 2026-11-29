@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261129-203323-topic-scout",
+  "kind": "topic-scout",
+  "title": "Yeni niş adayı keşfi",
+  "status": "running",
+  "started_at": "2026-11-29T20:33:23+00:00",
+  "finished_at": "",
+  "github_url": "https://github.com/ahmetgokhance/nis-site-ajanlar/actions/runs/46304941793",
+  "summary": {},
+  "error": "",
+  "duration_s": 0,
+  "steps": 1,
+  "failed_steps": 0,
+  "messages": 0,
+  "agents": [
+   "topic_scout"
+  ]
+ },
+ {
   "id": "20261129-184606-choose-niche",
   "kind": "choose-niche",
   "title": "Niş ve site adı seçimi",
