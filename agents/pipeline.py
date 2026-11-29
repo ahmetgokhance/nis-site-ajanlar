@@ -1,6 +1,6 @@
 """Genel Yayın Yönetmeni: günlük üretim hattını sırayla çalıştırır.
 
-planned -> Kaynak Araştırmacı -> Yazar -> Editör (+ yeniden yazım) -> Uyum Denetçisi
+planned -> Kaynak Araştırmacı -> Yazar -> Ana Dil Editörü -> Editör (+ yeniden yazım) -> Uyum Denetçisi
         -> Görsel Tasarımcı -> SEO Uzmanı -> Yayıncı (WordPress) -> published
 """
 from __future__ import annotations
@@ -10,7 +10,7 @@ import os
 
 import requests
 
-from . import activity, compliance, editor, image_designer, publisher, seo, source_researcher, writer
+from . import activity, bus, compliance, editor, image_designer, native_editor, publisher, seo, source_researcher, writer
 from .core import LLM, Queue, load_config, log
 from .editor import word_count
 
@@ -38,6 +38,7 @@ def produce_one(art, cfg, llm, queue) -> None:
             source_researcher.research(art, cfg, llm)
             s["kaynak_sayısı"] = len(art.sources)
             s["kaynaklar"] = [x.get("title") or x.get("url", "") for x in art.sources]
+        bus.send("source_researcher", "writer", f"«{art.title}» için {len(art.sources)} kaynaktan olgu notu hazır.", status="done")
         queue.save()
     feedback = ""
     while True:
@@ -46,6 +47,11 @@ def produce_one(art, cfg, llm, queue) -> None:
                            yazı=art.title, deneme=deneme) as s:
             writer.write(art, cfg, llm, feedback)
             s["kelime"] = word_count(art.body_md)
+        bus.send("writer", "native_editor", f"«{art.title}» taslağı hazır, ana dil kontrolüne gönderiyorum.", status="done")
+        with activity.step("native_editor", "Dil doğallaştırıldı", yazı=art.title) as s:
+            native_editor.revise(art, cfg, llm)
+            s["languagetool"] = art.review_notes or "kontrol edildi"
+            s["kalan_dil_hatası"] = art.lt_remaining
         with activity.step("editor", "Kalite puanı verildi", yazı=art.title) as s:
             score, feedback = editor.review(art, cfg, llm)
             s["puan"] = score
@@ -55,12 +61,15 @@ def produce_one(art, cfg, llm, queue) -> None:
                 s["_status"] = "warning"
         art.quality_score, art.review_notes = score, feedback
         if score >= lim["min_quality_score"]:
+            bus.send("editor", "compliance", f"«{art.title}» {score}/10 ile kaliteden geçti.", status="done")
             break
         art.rewrites += 1
         if art.rewrites > lim["max_rewrites"]:
             art.status = "rejected"
+            bus.send("editor", "strategy", f"«{art.title}» {art.rewrites} denemede {score}/10'da kaldı, reddedildi.\n{feedback}")
             log.warning("reddedildi (puan %.1f): %s", score, art.title)
             return
+        bus.send("editor", "writer", f"«{art.title}» {score}/10, yeniden yaz:\n{feedback}", status="done")
     with activity.step("compliance", "Uyum kontrolü yapıldı", yazı=art.title) as s:
         problems = compliance.check(art, cfg)
         s["sorunlar"] = problems or "yok"
@@ -68,6 +77,7 @@ def produce_one(art, cfg, llm, queue) -> None:
             s["_status"] = "warning"
     if problems:
         art.status, art.review_notes = "rejected", "; ".join(problems)
+        bus.send("compliance", "strategy", f"«{art.title}» uyum nedeniyle durduruldu: {art.review_notes}")
         log.warning("uyum reddi: %s: %s", art.title, art.review_notes)
         return
     with activity.step("image_designer", "Görseller planlandı", yazı=art.title) as s:
@@ -77,6 +87,7 @@ def produce_one(art, cfg, llm, queue) -> None:
         seo.optimize(art, cfg, llm, queue)
         s["meta_başlık"] = art.meta_title
         s["meta_açıklama"] = art.meta_description
+    bus.send("seo", "publisher", f"«{art.title}» meta ve iç linkleri hazır, yayına alınabilir.", status="done")
     art.status = "approved"
 
 

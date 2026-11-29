@@ -1,0 +1,661 @@
+{
+ "id": "20261129-182558-niche-research",
+ "kind": "niche-research",
+ "title": "Niş araştırması",
+ "status": "success",
+ "started_at": "2026-11-29T18:25:58+00:00",
+ "finished_at": "2026-11-29T18:34:13+00:00",
+ "github_url": "https://github.com/ahmetgokhance/nis-site-ajanlar/actions/runs/46295180497",
+ "summary": {
+  "incelenen_niş": 30,
+  "en_iyi": "excel",
+  "en_iyi_puan": 89.0
+ },
+ "error": "",
+ "steps": [
+  {
+   "agent": "niche_researcher",
+   "agent_name": "Niş Araştırmacı",
+   "action": "Niş incelendi",
+   "status": "success",
+   "started_at": "2026-11-29T18:25:58+00:00",
+   "finished_at": "2026-11-29T18:26:12+00:00",
+   "duration_s": 13.5,
+   "details": {
+    "niş": "plantas de interior",
+    "otomatik_tamamlama": 93,
+    "görüntülenme_90g": 982,
+    "içerik_açığı": "%72"
+   }
+  },
+  {
+   "agent": "niche_researcher",
+   "agent_name": "Niş Araştırmacı",
+   "action": "Niş incelendi",
+   "status": "success",
+   "started_at": "2026-11-29T18:26:13+00:00",
+   "finished_at": "2026-11-29T18:26:26+00:00",
+   "duration_s": 13.5,
+   "details": {
+    "niş": "bonsái",
+    "otomatik_tamamlama": 79,
+    "görüntülenme_90g": 8276,
+    "içerik_açığı": "%51"
+   }
+  },
+  {
+   "agent": "niche_researcher",
+   "agent_name": "Niş Araştırmacı",
+   "action": "Niş incelendi",
+   "status": "success",
+   "started_at": "2026-11-29T18:26:27+00:00",
+   "finished_at": "2026-11-29T18:26:40+00:00",
+   "duration_s": 13.4,
+   "details": {
+    "niş": "huerto urbano",
+    "otomatik_tamamlama": 64,
+    "görüntülenme_90g": 32,
+    "içerik_açığı": "%60"
+   }
+  },
+  {
+   "agent": "niche_researcher",
+   "agent_name": "Niş Araştırmacı",
+   "action": "Niş incelendi",
+   "status": "success",
+   "started_at": "2026-11-29T18:26:41+00:00",
+   "finished_at": "2026-11-29T18:26:55+00:00",
+   "duration_s": 13.6,
+   "details": {
+    "niş": "acuario de peces",
+    "otomatik_tamamlama": 30,
+    "görüntülenme_90g": 781,
+    "içerik_açığı": "%75"
+   }
+  },
+  {
+   "agent": "niche_researcher",
+   "agent_name": "Niş Araştırmacı",
+   "action": "Niş incelendi",
+   "status": "success",
+   "started_at": "2026-11-29T18:26:56+00:00",
+   "finished_at": "2026-11-29T18:27:10+00:00",
+   "duration_s": 13.5,
+   "details": {
+    "niş": "cuidado de gatos",
+    "otomatik_tamamlama": 23,
+    "görüntülenme_90g": 111018,
+    "içerik_açığı": "%38"
+   }
+  },
+  {
+   "agent": "niche_researcher",
+   "agent_name": "Niş Araştırmacı",
+   "action": "Niş incelendi",
+   "status": "success",
+   "started_at": "2026-11-29T18:27:11+00:00",
+   "finished_at": "2026-11-29T18:28:26+00:00",
+   "duration_s": 75.7,
+   "details": {
+    "niş": "adiestramiento de perros",
+    "otomatik_tamamlama": 28,
+    "görüntülenme_90g": 0,
+    "içerik_açığı": "%100"
+   }
+  },
+  {
+   "agent": "niche_researcher",
+   "agent_name": "Niş Araştırmacı",
+   "action": "Niş incelendi",
+   "status": "success",
+   "started_at": "2026-11-29T18:28:27+00:00",
+   "finished_at": "2026-11-29T18:28:41+00:00",
+   "duration_s": 13.4,
+   "details": {
+    "niş": "café en casa",
+    "otomatik_tamamlama": 68,
+    "görüntülenme_90g": 52753,
+    "içerik_açığı": "%0"
+   }
+  },
+  {
+   "agent": "niche_researcher",
+   "agent_name": "Niş Araştırmacı",
+   "action": "Niş incelendi",
+   "status": "success",
+   "started_at": "2026-11-29T18:28:42+00:00",
+   "finished_at": "2026-11-29T18:28:55+00:00",
+   "duration_s": 13.4,
+   "details": {
+    "niş": "pan casero",
+    "otomatik_tamamlama": 88,
+    "görüntülenme_90g": 12397,
+    "içerik_açığı": "%0"
+   }
+  },
+  {
+   "agent": "niche_researcher",
+   "agent_name": "Niş Araştırmacı",
+   "action": "Niş incelendi",
+   "status": "success",
+   "started_at": "2026-11-29T18:28:56+00:00",
+   "finished_at": "2026-11-29T18:29:09+00:00",
+   "duration_s": 13.4,
+   "details": {
+    "niş": "fermentación casera",
+    "otomatik_tamamlama": 14,
+    "görüntülenme_90g": 6845,
+    "içerik_açığı": "%0"
+   }
+  },
+  {
+   "agent": "niche_researcher",
+   "agent_name": "Niş Araştırmacı",
+   "action": "Niş incelendi",
+   "status": "success",
+   "started_at": "2026-11-29T18:29:10+00:00",
+   "finished_at": "2026-11-29T18:29:24+00:00",
+   "duration_s": 13.5,
+   "details": {
+    "niş": "impresión 3d",
+    "otomatik_tamamlama": 88,
+    "görüntülenme_90g": 4270,
+    "içerik_açığı": "%64"
+   }
+  },
+  {
+   "agent": "niche_researcher",
+   "agent_name": "Niş Araştırmacı",
+   "action": "Niş incelendi",
+   "status": "success",
+   "started_at": "2026-11-29T18:29:25+00:00",
+   "finished_at": "2026-11-29T18:29:38+00:00",
+   "duration_s": 13.4,
+   "details": {
+    "niş": "raspberry pi",
+    "otomatik_tamamlama": 55,
+    "görüntülenme_90g": 9905,
+    "içerik_açığı": "%53"
+   }
+  },
+  {
+   "agent": "niche_researcher",
+   "agent_name": "Niş Araştırmacı",
+   "action": "Niş incelendi",
+   "status": "success",
+   "started_at": "2026-11-29T18:29:39+00:00",
+   "finished_at": "2026-11-29T18:29:53+00:00",
+   "duration_s": 13.4,
+   "details": {
+    "niş": "domótica",
+    "otomatik_tamamlama": 58,
+    "görüntülenme_90g": 4143,
+    "içerik_açığı": "%8"
+   }
+  },
+  {
+   "agent": "niche_researcher",
+   "agent_name": "Niş Araştırmacı",
+   "action": "Niş incelendi",
+   "status": "success",
+   "started_at": "2026-11-29T18:29:54+00:00",
+   "finished_at": "2026-11-29T18:30:07+00:00",
+   "duration_s": 13.4,
+   "details": {
+    "niş": "fotografía",
+    "otomatik_tamamlama": 102,
+    "görüntülenme_90g": 13956,
+    "içerik_açığı": "%16"
+   }
+  },
+  {
+   "agent": "niche_researcher",
+   "agent_name": "Niş Araştırmacı",
+   "action": "Niş incelendi",
+   "status": "success",
+   "started_at": "2026-11-29T18:30:08+00:00",
+   "finished_at": "2026-11-29T18:30:21+00:00",
+   "duration_s": 13.4,
+   "details": {
+    "niş": "dibujo digital",
+    "otomatik_tamamlama": 57,
+    "görüntülenme_90g": 2095,
+    "içerik_açığı": "%0"
+   }
+  },
+  {
+   "agent": "niche_researcher",
+   "agent_name": "Niş Araştırmacı",
+   "action": "Niş incelendi",
+   "status": "success",
+   "started_at": "2026-11-29T18:30:22+00:00",
+   "finished_at": "2026-11-29T18:30:36+00:00",
+   "duration_s": 13.3,
+   "details": {
+    "niş": "ganchillo",
+    "otomatik_tamamlama": 61,
+    "görüntülenme_90g": 2165,
+    "içerik_açığı": "%83"
+   }
+  },
+  {
+   "agent": "niche_researcher",
+   "agent_name": "Niş Araştırmacı",
+   "action": "Niş incelendi",
+   "status": "success",
+   "started_at": "2026-11-29T18:30:37+00:00",
+   "finished_at": "2026-11-29T18:30:50+00:00",
+   "duration_s": 13.4,
+   "details": {
+    "niş": "costura",
+    "otomatik_tamamlama": 107,
+    "görüntülenme_90g": 1287,
+    "içerik_açığı": "%83"
+   }
+  },
+  {
+   "agent": "niche_researcher",
+   "agent_name": "Niş Araştırmacı",
+   "action": "Niş incelendi",
+   "status": "success",
+   "started_at": "2026-11-29T18:30:51+00:00",
+   "finished_at": "2026-11-29T18:31:05+00:00",
+   "duration_s": 13.5,
+   "details": {
+    "niş": "carpintería",
+    "otomatik_tamamlama": 73,
+    "görüntülenme_90g": 3577,
+    "içerik_açığı": "%75"
+   }
+  },
+  {
+   "agent": "niche_researcher",
+   "agent_name": "Niş Araştırmacı",
+   "action": "Niş incelendi",
+   "status": "success",
+   "started_at": "2026-11-29T18:31:06+00:00",
+   "finished_at": "2026-11-29T18:31:19+00:00",
+   "duration_s": 13.4,
+   "details": {
+    "niş": "ajedrez",
+    "otomatik_tamamlama": 109,
+    "görüntülenme_90g": 47869,
+    "içerik_açığı": "%57"
+   }
+  },
+  {
+   "agent": "niche_researcher",
+   "agent_name": "Niş Araştırmacı",
+   "action": "Niş incelendi",
+   "status": "success",
+   "started_at": "2026-11-29T18:31:20+00:00",
+   "finished_at": "2026-11-29T18:31:34+00:00",
+   "duration_s": 13.5,
+   "details": {
+    "niş": "guitarra",
+    "otomatik_tamamlama": 115,
+    "görüntülenme_90g": 20099,
+    "içerik_açığı": "%30"
+   }
+  },
+  {
+   "agent": "niche_researcher",
+   "agent_name": "Niş Araştırmacı",
+   "action": "Niş incelendi",
+   "status": "success",
+   "started_at": "2026-11-29T18:31:35+00:00",
+   "finished_at": "2026-11-29T18:31:48+00:00",
+   "duration_s": 13.4,
+   "details": {
+    "niş": "piano",
+    "otomatik_tamamlama": 114,
+    "görüntülenme_90g": 16891,
+    "içerik_açığı": "%11"
+   }
+  },
+  {
+   "agent": "niche_researcher",
+   "agent_name": "Niş Araştırmacı",
+   "action": "Niş incelendi",
+   "status": "success",
+   "started_at": "2026-11-29T18:31:49+00:00",
+   "finished_at": "2026-11-29T18:32:03+00:00",
+   "duration_s": 13.6,
+   "details": {
+    "niş": "camping",
+    "otomatik_tamamlama": 111,
+    "görüntülenme_90g": 1083,
+    "içerik_açığı": "%74"
+   }
+  },
+  {
+   "agent": "niche_researcher",
+   "agent_name": "Niş Araştırmacı",
+   "action": "Niş incelendi",
+   "status": "success",
+   "started_at": "2026-11-29T18:32:04+00:00",
+   "finished_at": "2026-11-29T18:32:17+00:00",
+   "duration_s": 13.4,
+   "details": {
+    "niş": "senderismo",
+    "otomatik_tamamlama": 83,
+    "görüntülenme_90g": 4274,
+    "içerik_açığı": "%58"
+   }
+  },
+  {
+   "agent": "niche_researcher",
+   "agent_name": "Niş Araştırmacı",
+   "action": "Niş incelendi",
+   "status": "success",
+   "started_at": "2026-11-29T18:32:18+00:00",
+   "finished_at": "2026-11-29T18:32:31+00:00",
+   "duration_s": 13.5,
+   "details": {
+    "niş": "bicicleta mantenimiento",
+    "otomatik_tamamlama": 19,
+    "görüntülenme_90g": 8089,
+    "içerik_açığı": "%26"
+   }
+  },
+  {
+   "agent": "niche_researcher",
+   "agent_name": "Niş Araştırmacı",
+   "action": "Niş incelendi",
+   "status": "success",
+   "started_at": "2026-11-29T18:32:32+00:00",
+   "finished_at": "2026-11-29T18:32:46+00:00",
+   "duration_s": 13.4,
+   "details": {
+    "niş": "astronomía aficionada",
+    "otomatik_tamamlama": 1,
+    "görüntülenme_90g": 205,
+    "içerik_açığı": "%87"
+   }
+  },
+  {
+   "agent": "niche_researcher",
+   "agent_name": "Niş Araştırmacı",
+   "action": "Niş incelendi",
+   "status": "success",
+   "started_at": "2026-11-29T18:32:47+00:00",
+   "finished_at": "2026-11-29T18:33:00+00:00",
+   "duration_s": 13.3,
+   "details": {
+    "niş": "pesca",
+    "otomatik_tamamlama": 117,
+    "görüntülenme_90g": 4203,
+    "içerik_açığı": "%51"
+   }
+  },
+  {
+   "agent": "niche_researcher",
+   "agent_name": "Niş Araştırmacı",
+   "action": "Niş incelendi",
+   "status": "success",
+   "started_at": "2026-11-29T18:33:01+00:00",
+   "finished_at": "2026-11-29T18:33:14+00:00",
+   "duration_s": 13.4,
+   "details": {
+    "niş": "aves de jardín",
+    "otomatik_tamamlama": 12,
+    "görüntülenme_90g": 661,
+    "içerik_açığı": "%81"
+   }
+  },
+  {
+   "agent": "niche_researcher",
+   "agent_name": "Niş Araştırmacı",
+   "action": "Niş incelendi",
+   "status": "success",
+   "started_at": "2026-11-29T18:33:15+00:00",
+   "finished_at": "2026-11-29T18:33:29+00:00",
+   "duration_s": 13.5,
+   "details": {
+    "niş": "limpieza del hogar",
+    "otomatik_tamamlama": 48,
+    "görüntülenme_90g": 1842,
+    "içerik_açığı": "%41"
+   }
+  },
+  {
+   "agent": "niche_researcher",
+   "agent_name": "Niş Araştırmacı",
+   "action": "Niş incelendi",
+   "status": "success",
+   "started_at": "2026-11-29T18:33:30+00:00",
+   "finished_at": "2026-11-29T18:33:43+00:00",
+   "duration_s": 13.3,
+   "details": {
+    "niş": "organización del hogar",
+    "otomatik_tamamlama": 12,
+    "görüntülenme_90g": 8019,
+    "içerik_açığı": "%32"
+   }
+  },
+  {
+   "agent": "niche_researcher",
+   "agent_name": "Niş Araştırmacı",
+   "action": "Niş incelendi",
+   "status": "success",
+   "started_at": "2026-11-29T18:33:44+00:00",
+   "finished_at": "2026-11-29T18:33:58+00:00",
+   "duration_s": 13.4,
+   "details": {
+    "niş": "excel",
+    "otomatik_tamamlama": 115,
+    "görüntülenme_90g": 30402,
+    "içerik_açığı": "%81"
+   }
+  },
+  {
+   "agent": "niche_researcher",
+   "agent_name": "Niş Araştırmacı",
+   "action": "Niş incelendi",
+   "status": "success",
+   "started_at": "2026-11-29T18:33:59+00:00",
+   "finished_at": "2026-11-29T18:34:12+00:00",
+   "duration_s": 13.4,
+   "details": {
+    "niş": "linux",
+    "otomatik_tamamlama": 111,
+    "görüntülenme_90g": 19523,
+    "içerik_açığı": "%47"
+   }
+  }
+ ],
+ "events": [
+  {
+   "t": "2026-11-29T18:25:58+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "Çalışma başladı: Niş araştırması"
+  },
+  {
+   "t": "2026-11-29T18:25:58+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "araştırılıyor: plantas de interior"
+  },
+  {
+   "t": "2026-11-29T18:26:13+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "araştırılıyor: bonsái"
+  },
+  {
+   "t": "2026-11-29T18:26:27+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "araştırılıyor: huerto urbano"
+  },
+  {
+   "t": "2026-11-29T18:26:41+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "araştırılıyor: acuario de peces"
+  },
+  {
+   "t": "2026-11-29T18:26:56+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "araştırılıyor: cuidado de gatos"
+  },
+  {
+   "t": "2026-11-29T18:27:11+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "araştırılıyor: adiestramiento de perros"
+  },
+  {
+   "t": "2026-11-29T18:28:27+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "araştırılıyor: café en casa"
+  },
+  {
+   "t": "2026-11-29T18:28:42+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "araştırılıyor: pan casero"
+  },
+  {
+   "t": "2026-11-29T18:28:56+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "araştırılıyor: fermentación casera"
+  },
+  {
+   "t": "2026-11-29T18:29:10+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "araştırılıyor: impresión 3d"
+  },
+  {
+   "t": "2026-11-29T18:29:25+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "araştırılıyor: raspberry pi"
+  },
+  {
+   "t": "2026-11-29T18:29:39+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "araştırılıyor: domótica"
+  },
+  {
+   "t": "2026-11-29T18:29:54+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "araştırılıyor: fotografía"
+  },
+  {
+   "t": "2026-11-29T18:30:08+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "araştırılıyor: dibujo digital"
+  },
+  {
+   "t": "2026-11-29T18:30:22+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "araştırılıyor: ganchillo"
+  },
+  {
+   "t": "2026-11-29T18:30:37+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "araştırılıyor: costura"
+  },
+  {
+   "t": "2026-11-29T18:30:51+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "araştırılıyor: carpintería"
+  },
+  {
+   "t": "2026-11-29T18:31:06+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "araştırılıyor: ajedrez"
+  },
+  {
+   "t": "2026-11-29T18:31:20+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "araştırılıyor: guitarra"
+  },
+  {
+   "t": "2026-11-29T18:31:35+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "araştırılıyor: piano"
+  },
+  {
+   "t": "2026-11-29T18:31:49+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "araştırılıyor: camping"
+  },
+  {
+   "t": "2026-11-29T18:32:04+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "araştırılıyor: senderismo"
+  },
+  {
+   "t": "2026-11-29T18:32:18+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "araştırılıyor: bicicleta mantenimiento"
+  },
+  {
+   "t": "2026-11-29T18:32:32+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "araştırılıyor: astronomía aficionada"
+  },
+  {
+   "t": "2026-11-29T18:32:47+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "araştırılıyor: pesca"
+  },
+  {
+   "t": "2026-11-29T18:33:01+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "araştırılıyor: aves de jardín"
+  },
+  {
+   "t": "2026-11-29T18:33:15+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "araştırılıyor: limpieza del hogar"
+  },
+  {
+   "t": "2026-11-29T18:33:30+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "araştırılıyor: organización del hogar"
+  },
+  {
+   "t": "2026-11-29T18:33:44+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "araştırılıyor: excel"
+  },
+  {
+   "t": "2026-11-29T18:33:59+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "araştırılıyor: linux"
+  },
+  {
+   "t": "2026-11-29T18:34:13+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "Çalışma bitti"
+  }
+ ]
+}

@@ -1,88 +1,196 @@
-# Sitenin ayarları. Ajanlar her çalışmada bu dosyayı okur.
 site:
-  language: es            # hedef dil (araştırma sonucu: İspanyolca)
-  source_language: en     # kaynakların okunacağı dil
-  country: ""             # boş = tüm İspanyolca konuşan ülkeler
-  niche: ""               # Niş Araştırmacı raporundan sonra Strateji ajanı doldurur
-  name: ""                # site adı, niş seçilince
-  wordpress_url: ""       # örn. https://ornek.com (secret WP_URL öncelikli)
-
+  language: es
+  source_language: en
+  country: ''
+  niche: excel
+  name: Celdalia
+  wordpress_url: ''
 limits:
-  posts_per_day: 2        # toplu otomatik içerik cezasına karşı yavaş başla
+  posts_per_day: 2
   max_posts_per_day: 4
   min_words: 1200
   max_words: 2500
-  min_quality_score: 7    # Editör puanı (10 üzerinden); altı yayınlanmaz
+  min_quality_score: 7
   max_rewrites: 2
-
 compliance:
-  # Google YMYL alanları: otomatik içerikte uzmanlık gerekir, engelli.
   blocked_topics:
-    - salud
-    - medicina
-    - enfermedad
-    - medicamento
-    - dieta
-    - inversión
-    - criptomoneda
-    - préstamo
-    - seguro
-    - impuestos
-    - abogado
-    - legal
-    - apuestas
-    - casino
-
+  - salud
+  - medicina
+  - enfermedad
+  - medicamento
+  - dieta
+  - inversión
+  - criptomoneda
+  - préstamo
+  - seguro
+  - impuestos
+  - abogado
+  - legal
+  - apuestas
+  - casino
 llm:
-  # Sırayla denenir; kota dolarsa bir sonrakine geçilir. Hepsi ücretsiz katman.
   providers:
-    - name: gemini
-      model: gemini-2.5-flash
-      env_key: GEMINI_API_KEY
-    - name: groq
-      model: llama-3.3-70b-versatile
-      env_key: GROQ_API_KEY
-    - name: openrouter
-      model: meta-llama/llama-3.3-70b-instruct:free
-      env_key: OPENROUTER_API_KEY
-
+  - name: gemini
+    model: gemini-2.5-flash
+    env_key: GEMINI_API_KEY
+    _resolved: gemini-2.5-flash
+    _candidates:
+    - gemini-3.8-flash
+    - gemini-3.7-flash
+    - gemini-3.6-flash
+    - gemini-3.5-flash
+    - gemini-flash-latest
+    - gemini-omni-1.1-flash
+    - gemini-omni-1.2-flash
+    - gemini-3.5-flash-lite
+    - gemini-3.1-flash-lite
+    - gemini-2.5-flash-lite
+    - gemini-flash-lite-latest
+    - gemini-3-flash-preview
+    - gemini-omni-flash-preview
+    - gemini-3.1-flash-lite-preview
+    - gemini-2.5-pro
+    - gemini-pro-latest
+    - gemini-3.1-pro-preview
+    - gemini-3.1-pro-preview-customtools
+  - name: groq
+    model: llama-3.3-70b-versatile
+    env_key: GROQ_API_KEY
+  - name: openrouter
+    model: meta-llama/llama-3.3-70b-instruct:free
+    env_key: OPENROUTER_API_KEY
 images:
-  provider: pollinations  # anahtarsız, ücretsiz
+  provider: pollinations
   width: 1200
   height: 675
-
 niche_research:
-  # Aday nişler (İspanyolca tohum ifade, İngilizce karşılık, Wikipedia başlıkları).
-  # YMYL dışı, affiliate bağlanabilir alanlar.
   candidates:
-    - {es: "plantas de interior", en: "houseplants", wiki_es: "Planta de interior", wiki_en: "Houseplant"}
-    - {es: "bonsái", en: "bonsai", wiki_es: "Bonsái", wiki_en: "Bonsai"}
-    - {es: "huerto urbano", en: "urban gardening", wiki_es: "Huerto urbano", wiki_en: "Urban agriculture"}
-    - {es: "acuario", en: "aquarium", wiki_es: "Acuario", wiki_en: "Aquarium"}
-    - {es: "gatos", en: "cat care", wiki_es: "Felis catus", wiki_en: "Cat"}
-    - {es: "perros adiestramiento", en: "dog training", wiki_es: "Adiestramiento canino", wiki_en: "Dog training"}
-    - {es: "café en casa", en: "home coffee brewing", wiki_es: "Café", wiki_en: "Coffee preparation"}
-    - {es: "pan casero", en: "bread baking", wiki_es: "Pan", wiki_en: "Bread"}
-    - {es: "fermentación casera", en: "home fermentation", wiki_es: "Fermentación", wiki_en: "Fermentation in food processing"}
-    - {es: "impresión 3d", en: "3d printing", wiki_es: "Impresión 3D", wiki_en: "3D printing"}
-    - {es: "raspberry pi", en: "raspberry pi projects", wiki_es: "Raspberry Pi", wiki_en: "Raspberry Pi"}
-    - {es: "domótica", en: "home automation", wiki_es: "Domótica", wiki_en: "Home automation"}
-    - {es: "fotografía", en: "photography tips", wiki_es: "Fotografía", wiki_en: "Photography"}
-    - {es: "dibujo digital", en: "digital drawing", wiki_es: "Arte digital", wiki_en: "Digital art"}
-    - {es: "ganchillo", en: "crochet", wiki_es: "Ganchillo", wiki_en: "Crochet"}
-    - {es: "costura", en: "sewing", wiki_es: "Costura", wiki_en: "Sewing"}
-    - {es: "carpintería", en: "woodworking", wiki_es: "Carpintería", wiki_en: "Woodworking"}
-    - {es: "ajedrez", en: "chess", wiki_es: "Ajedrez", wiki_en: "Chess"}
-    - {es: "guitarra", en: "learn guitar", wiki_es: "Guitarra", wiki_en: "Guitar"}
-    - {es: "piano", en: "learn piano", wiki_es: "Piano", wiki_en: "Piano"}
-    - {es: "camping", en: "camping", wiki_es: "Campismo", wiki_en: "Camping"}
-    - {es: "senderismo", en: "hiking", wiki_es: "Senderismo", wiki_en: "Hiking"}
-    - {es: "bicicleta mantenimiento", en: "bike maintenance", wiki_es: "Bicicleta", wiki_en: "Bicycle"}
-    - {es: "astronomía aficionada", en: "amateur astronomy", wiki_es: "Astronomía amateur", wiki_en: "Amateur astronomy"}
-    - {es: "pesca", en: "fishing", wiki_es: "Pesca", wiki_en: "Fishing"}
-    - {es: "aves de jardín", en: "birdwatching", wiki_es: "Observación de aves", wiki_en: "Birdwatching"}
-    - {es: "limpieza del hogar", en: "home cleaning", wiki_es: "Limpieza", wiki_en: "Cleaning"}
-    - {es: "organización del hogar", en: "home organization", wiki_es: "Organización", wiki_en: "Professional organizing"}
-    - {es: "excel", en: "excel tutorials", wiki_es: "Microsoft Excel", wiki_en: "Microsoft Excel"}
-    - {es: "linux", en: "linux tutorials", wiki_es: "GNU/Linux", wiki_en: "Linux"}
-  modifiers: ["cómo", "qué", "mejor", "por qué", "cuándo", "para", "sin", "vs"]
+  - es: plantas de interior
+    en: houseplants
+    wiki_es: Planta de interior
+    wiki_en: Houseplant
+  - es: bonsái
+    en: bonsai
+    wiki_es: Bonsái
+    wiki_en: Bonsai
+  - es: huerto urbano
+    en: urban gardening
+    wiki_es: Huerto urbano
+    wiki_en: Urban agriculture
+  - es: acuario de peces
+    en: fishkeeping
+    wiki_es: Acuariofilia
+    wiki_en: Fishkeeping
+  - es: cuidado de gatos
+    en: cat care
+    wiki_es: Felis catus
+    wiki_en: Cat
+  - es: adiestramiento de perros
+    en: dog training
+    wiki_es: Adiestramiento de perros
+    wiki_en: Dog training
+  - es: café en casa
+    en: home coffee brewing
+    wiki_es: Café
+    wiki_en: Coffee preparation
+  - es: pan casero
+    en: bread baking
+    wiki_es: Pan
+    wiki_en: Bread
+  - es: fermentación casera
+    en: home fermentation
+    wiki_es: Fermentación
+    wiki_en: Fermentation in food processing
+  - es: impresión 3d
+    en: 3d printing
+    wiki_es: Impresión 3D
+    wiki_en: 3D printing
+  - es: raspberry pi
+    en: raspberry pi projects
+    wiki_es: Raspberry Pi
+    wiki_en: Raspberry Pi
+  - es: domótica
+    en: home automation
+    wiki_es: Domótica
+    wiki_en: Home automation
+  - es: fotografía
+    en: photography tips
+    wiki_es: Fotografía
+    wiki_en: Photography
+  - es: dibujo digital
+    en: digital drawing
+    wiki_es: Arte digital
+    wiki_en: Digital art
+  - es: ganchillo
+    en: crochet
+    wiki_es: Ganchillo
+    wiki_en: Crochet
+  - es: costura
+    en: sewing
+    wiki_es: Costura
+    wiki_en: Sewing
+  - es: carpintería
+    en: woodworking
+    wiki_es: Carpintería
+    wiki_en: Woodworking
+  - es: ajedrez
+    en: chess
+    wiki_es: Ajedrez
+    wiki_en: Chess
+  - es: guitarra
+    en: learn guitar
+    wiki_es: Guitarra
+    wiki_en: Guitar
+  - es: piano
+    en: learn piano
+    wiki_es: Piano
+    wiki_en: Piano
+  - es: camping
+    en: camping
+    wiki_es: Acampada
+    wiki_en: Camping
+  - es: senderismo
+    en: hiking
+    wiki_es: Senderismo
+    wiki_en: Hiking
+  - es: bicicleta mantenimiento
+    en: bike maintenance
+    wiki_es: Bicicleta
+    wiki_en: Bicycle
+  - es: astronomía aficionada
+    en: amateur astronomy
+    wiki_es: Astronomía amateur
+    wiki_en: Amateur astronomy
+  - es: pesca
+    en: fishing
+    wiki_es: Pesca
+    wiki_en: Fishing
+  - es: aves de jardín
+    en: birdwatching
+    wiki_es: Observación de aves
+    wiki_en: Birdwatching
+  - es: limpieza del hogar
+    en: home cleaning
+    wiki_es: Limpieza
+    wiki_en: Cleaning
+  - es: organización del hogar
+    en: home organization
+    wiki_es: Organización
+    wiki_en: Professional organizing
+  - es: excel
+    en: excel tutorials
+    wiki_es: Microsoft Excel
+    wiki_en: Microsoft Excel
+  - es: linux
+    en: linux tutorials
+    wiki_es: GNU/Linux
+    wiki_en: Linux
+  modifiers:
+  - cómo
+  - qué
+  - mejor
+  - por qué
+  - cuándo
+  - para
+  - sin
+  - vs

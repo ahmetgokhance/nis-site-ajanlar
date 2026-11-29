@@ -1,0 +1,43 @@
+# Ana Dil Editörü için İspanyolca stil kuralları ve terim sözlüğü.
+# Router "standing_note" ile buraya eklemez; bu dosyayı elle veya PR ile güncelleyin.
+variant: neutro   # neutro = İspanya + Latin Amerika ortak; es-ES veya es-MX de olabilir
+
+# Yapay zekâ metinlerini ele veren kalıplar: metinde geçerse yeniden yazılır.
+ai_cliches:
+  - "en el mundo actual"
+  - "en la era digital"
+  - "en el vertiginoso mundo"
+  - "sumérgete"
+  - "adéntrate"
+  - "descubre el fascinante mundo"
+  - "es crucial"
+  - "es fundamental destacar"
+  - "cabe destacar que"
+  - "no es ningún secreto"
+  - "en resumen,"
+  - "en conclusión,"
+  - "sin más preámbulos"
+  - "un viaje"
+  - "desbloquear"
+  - "potenciar al máximo"
+  - "llevar al siguiente nivel"
+  - "navegar por"
+  - "un sinfín de"
+  - "panorama"
+  - "tapiz"
+  - "¡prepárate para"
+  - "como modelo de lenguaje"
+
+# İngilizce'den birebir çeviri kalıpları (calco). Anahtar = düzenli ifade (çekimleri yakalar).
+calques:
+  'aplic\w* para (un|el|una|la) (trabajo|empleo|puesto|beca)': "solicitar"
+  'hac\w* sentido': "tener sentido"
+  'en orden de\b': "para"
+  'tom\w* ventaja de': "aprovechar"
+  'jug\w* un (rol|papel)': "desempeñar un papel"
+  '\beventualmente\b': "finalmente / con el tiempo"
+  '\brealizar(on)? que\b': "darse cuenta de que"
+  '\bsoport\w* (el|la) (formato|archivo)': "ser compatible con"
+
+# Sabit terimler: hep aynı şekilde yazılsın
+glossary: {}

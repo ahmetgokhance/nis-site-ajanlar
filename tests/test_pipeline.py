@@ -1,7 +1,7 @@
 """Uçtan uca hat testi: ağ ve LLM sahte, WordPress yok."""
 import json
 
-from agents import core, pipeline, source_researcher
+from agents import bus, core, native_editor, pipeline, source_researcher
 
 
 class FakeLLM:
@@ -16,8 +16,11 @@ class FakeLLM:
                 return json.dumps({"score": 8.5, "issues": []})
             if "meta_title" in prompt:
                 return json.dumps({"meta_title": "Bonsái: guía", "meta_description": "Todo sobre el riego."})
+        if prompt.startswith(("Revisa este artículo", "Un corrector", "Reescribe solo")):
+            return self.body
         if "Escribe un artículo" in prompt:
-            return "## Riego\n" + "palabra " * 1300 + "\n[IMAGEN: un bonsái]\n## Preguntas frecuentes\n### ¿Cuándo?\nYa."
+            self.body = "## Riego\n" + "palabra " * 1300 + "\n[IMAGEN: un bonsái]\n## Preguntas frecuentes\n### ¿Cuándo?\nYa."
+            return self.body
         return "bonsai watering"
 
     def complete_json(self, prompt, system=""):
@@ -27,6 +30,7 @@ class FakeLLM:
 def test_daily_pipeline_without_wordpress(tmp_path, monkeypatch):
     monkeypatch.setattr(core, "DATA", tmp_path)
     monkeypatch.setattr(pipeline, "LLM", type("L", (), {"from_config": staticmethod(lambda cfg: FakeLLM())}))
+    monkeypatch.setattr(native_editor, "languagetool", lambda text, lang="es", pause=0: [])
     monkeypatch.setattr(source_researcher, "wiki_search", lambda q, lang, n=3: [{"title": "Bonsai"}])
     monkeypatch.setattr(source_researcher, "wiki_extract", lambda t, lang, chars=6000: "Bonsai text")
     for k in ("WP_URL", "WP_USER", "WP_APP_PASSWORD"):
@@ -45,6 +49,8 @@ def test_daily_pipeline_without_wordpress(tmp_path, monkeypatch):
     assert art.sources and art.sources[0]["license"] == "CC BY-SA 4.0"
     assert art.images[0]["role"] == "cover" and "pollinations" in art.images[0]["source_url"]
     assert art.meta_title == "Bonsái: guía"
+    msgs = bus._load()
+    assert {(m["from"], m["to"]) for m in msgs} >= {("writer", "native_editor"), ("seo", "publisher")}
 
 
 def test_daily_pipeline_records_agent_steps(tmp_path, monkeypatch):
@@ -57,7 +63,7 @@ def test_daily_pipeline_records_agent_steps(tmp_path, monkeypatch):
         pipeline.run_daily()
     agents = [s["agent"] for s in r.data["steps"]]
     # önce bekleyen onaylı yazı (WordPress yok, atlandı), sonra yeni yazı uçtan uca
-    assert agents == ["publisher", "source_researcher", "writer", "editor", "compliance", "image_designer", "seo", "publisher"]
-    assert r.data["steps"][3]["details"]["puan"] == 8.5
+    assert agents == ["publisher", "source_researcher", "writer", "native_editor", "editor", "compliance", "image_designer", "seo", "publisher"]
+    assert r.data["steps"][4]["details"]["puan"] == 8.5
     assert r.data["steps"][-1]["status"] == "skipped"
     assert r.data["summary"]["üretilen"] == 1

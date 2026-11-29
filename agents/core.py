@@ -17,7 +17,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 CONFIG_PATH = ROOT / "config" / "site.yaml"
-USER_AGENT = "Mozilla/5.0 (compatible; nis-site-ajanlar/0.1)"
+USER_AGENT = "nis-site-ajanlar/0.1 (https://github.com/ahmetgokhance/nis-site-ajanlar) python-requests"
 
 log = logging.getLogger("ajan")
 
@@ -38,19 +38,22 @@ def slugify(text: str) -> str:
     return text[:80]
 
 
-def http_get(url: str, params: dict | None = None, timeout: int = 20, retries: int = 2) -> requests.Response:
-    last = None
+def http_get(url: str, params: dict | None = None, timeout: int = 20, retries: int = 4) -> requests.Response:
+    """GET; 429/5xx ve ağ hatalarında Retry-After'a uyarak artan beklemeyle tekrar dener."""
+    last: object = None
     for attempt in range(retries + 1):
         try:
             r = requests.get(url, params=params, timeout=timeout, headers={"User-Agent": USER_AGENT})
-            if r.status_code == 429:
-                time.sleep(5 * (attempt + 1))
+            if r.status_code == 429 or r.status_code >= 500:
+                last = f"HTTP {r.status_code}"
+                retry_after = r.headers.get("Retry-After", "")
+                time.sleep(int(retry_after) if retry_after.isdigit() else 5 * 2 ** attempt)
                 continue
             r.raise_for_status()
             return r
         except requests.RequestException as e:  # ağ hatasında tekrar dene
             last = e
-            time.sleep(2 * (attempt + 1))
+            time.sleep(2 * 2 ** attempt)
     raise RuntimeError(f"GET başarısız: {url}: {last}")
 
 
@@ -94,8 +97,20 @@ class LLM:
         text = self.complete(prompt, system, json_mode=True, temperature=0.3)
         return parse_json(text)
 
+    def _gemini_candidates(self, p) -> list[str]:
+        """Kullanılabilir Flash modelleri, en uygun olan başta. Google eski modelleri listede
+        bırakıp kapatabildiği için 404 alan model atlanır, sıradaki denenir."""
+        if p.get("_candidates") is None:
+            r = requests.get("https://generativelanguage.googleapis.com/v1beta/models",
+                             params={"key": os.environ[p["env_key"]], "pageSize": 1000}, timeout=30)
+            r.raise_for_status()
+            names = [m["name"].removeprefix("models/") for m in r.json().get("models", [])
+                     if "generateContent" in m.get("supportedGenerationMethods", [])]
+            p["_candidates"] = rank_gemini_models(names, p.get("model", ""))
+            log.info("Gemini aday modeller: %s", ", ".join(p["_candidates"][:6]))
+        return p["_candidates"]
+
     def _call_gemini(self, p, prompt, system, json_mode, temperature):
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{p['model']}:generateContent"
         body: dict = {
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {"temperature": temperature},
@@ -104,9 +119,22 @@ class LLM:
             body["systemInstruction"] = {"parts": [{"text": system}]}
         if json_mode:
             body["generationConfig"]["responseMimeType"] = "application/json"
-        r = requests.post(url, params={"key": os.environ[p["env_key"]]}, json=body, timeout=180)
-        r.raise_for_status()
-        return r.json()["candidates"][0]["content"]["parts"][0]["text"]
+        cands = self._gemini_candidates(p)
+        if not cands:
+            raise LLMUnavailable("Gemini'de uygun model yok")
+        for model in list(cands):
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+            r = requests.post(url, params={"key": os.environ[p["env_key"]]}, json=body, timeout=180)
+            if r.status_code in (403, 404):  # bu model bu anahtar için kapalı: listeden çıkar
+                log.warning("Gemini %s kullanılamıyor (%s), sıradaki deneniyor", model, r.status_code)
+                cands.remove(model)
+                continue
+            r.raise_for_status()
+            if cands[0] != model:
+                cands.remove(model)
+                cands.insert(0, model)
+            return r.json()["candidates"][0]["content"]["parts"][0]["text"]
+        raise LLMUnavailable("Hiçbir Gemini modeli bu anahtarla çalışmadı")
 
     def _openai_compatible(self, base, p, prompt, system, json_mode, temperature):
         msgs = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": prompt}]
@@ -123,6 +151,25 @@ class LLM:
 
     def _call_openrouter(self, p, *a):
         return self._openai_compatible("https://openrouter.ai/api/v1/chat/completions", p, *a)
+
+
+def rank_gemini_models(names: list[str], preferred: str) -> list[str]:
+    bad = ("image", "tts", "audio", "live", "embedding", "thinking", "exp", "learnlm", "gemma", "aqa")
+
+    def key(n: str):
+        m = re.search(r"gemini-(\d+(?:\.\d+)?)", n)
+        return ("preview" not in n, "lite" not in n, float(m.group(1)) if m else 0.0, "latest" in n, -len(n))
+    flash = sorted((n for n in names if "flash" in n and not any(b in n for b in bad)), key=key, reverse=True)
+    pro = sorted((n for n in names if "pro" in n and "gemini" in n and not any(b in n for b in bad)), key=key, reverse=True)
+    ordered = ([preferred] if preferred in names else []) + flash + pro
+    return list(dict.fromkeys(ordered))
+
+
+def pick_gemini_model(names: list[str], preferred: str) -> str:
+    ranked = rank_gemini_models(names, preferred)
+    if not ranked:
+        raise LLMUnavailable("Gemini'de uygun model bulunamadı")
+    return ranked[0]
 
 
 def parse_json(text: str) -> Any:
@@ -160,6 +207,7 @@ class Article:
     quality_score: float = 0.0
     review_notes: str = ""
     rewrites: int = 0
+    lt_remaining: int = 0
     images: list[dict] = field(default_factory=list)
     wp_id: int | None = None
     url: str = ""

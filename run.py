@@ -4,12 +4,15 @@
   choose-niche     Strateji Direktörü: raporun en iyisini seçer, site adı önerir
   plan             Anahtar Kelime Analisti: içerik takvimi üretir
   daily            Günlük üretim ve yayın hattı
+  instruction      Talimat Yönlendirici: ISSUE_TITLE / ISSUE_BODY ortam değişkenlerinden talimatı uygular
   durum [N|id]     Terminalde son N çalışmayı (varsayılan 10) ya da bir çalışmanın adımlarını gösterir
 """
 import logging
+import os
 import sys
+from pathlib import Path
 
-from agents import activity, keyword_analyst, niche_researcher, pipeline, status, strategy
+from agents import activity, keyword_analyst, niche_researcher, pipeline, router, status, strategy
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 
@@ -18,6 +21,8 @@ COMMANDS = {
     "choose-niche": ("Niş ve site adı seçimi", lambda: strategy.choose_niche()),
     "plan": ("İçerik takvimi", lambda: keyword_analyst.plan()),
     "daily": ("Günlük yayın", lambda: pipeline.run_daily()),
+    "instruction": ("Talimat", lambda: Path(os.environ.get("REPLY_FILE", "reply.md")).write_text(
+        router.handle(os.environ.get("ISSUE_TITLE", ""), os.environ.get("ISSUE_BODY", "")), encoding="utf-8")),
 }
 
 if __name__ == "__main__":

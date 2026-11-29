@@ -104,3 +104,78 @@ def test_render_html_removes_unplaced_markers(monkeypatch):
     art = Article(slug="s", title="t", keyword="k", body_md="## A\ntexto\n\n[IMAGEN: un bonsái]\n\n| a | b |\n|---|---|\n| 1 | 2 |")
     html = render_html(art, {})
     assert "IMAGEN" not in html and "<table>" in html
+
+
+def test_wiki_failure_does_not_crash(monkeypatch):
+    def boom(*a, **k):
+        raise RuntimeError("HTTP 429")
+    monkeypatch.setattr(niche_researcher, "http_get", boom)
+    assert niche_researcher.wiki_length("Bonsai", "en") == -1
+    assert niche_researcher.content_gap(-1, 5000) == 0.0
+    assert niche_researcher.wiki_pageviews("Bonsai", "es") == 0
+
+
+def test_run_skips_failing_candidate(tmp_path, monkeypatch):
+    cfg = load_config()
+    cfg["niche_research"]["candidates"] = cfg["niche_research"]["candidates"][:2]
+    calls = {"n": 0}
+
+    def breadth(seed, lang, mods, pause=1.0):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise ValueError("bozuk yanıt")
+        return 5, ["a", "b"]
+    monkeypatch.setattr(niche_researcher, "demand_breadth", breadth)
+    monkeypatch.setattr(niche_researcher, "wiki_length", lambda t, l: 1000)
+    monkeypatch.setattr(niche_researcher, "wiki_pageviews", lambda t, l: 10)
+    monkeypatch.setattr(niche_researcher, "DATA", tmp_path)
+    monkeypatch.setattr(niche_researcher.time, "sleep", lambda s: None)
+    rows = niche_researcher.run(cfg)
+    assert len(rows) == 1 and (tmp_path / "niche_report.md").exists()
+
+
+def test_pick_gemini_model():
+    from agents.core import pick_gemini_model
+    names = ["gemini-2.5-flash-lite", "gemini-3.0-flash", "gemini-3.1-flash-preview", "gemini-3.0-pro",
+             "gemini-3.0-flash-image", "text-embedding-004"]
+    assert pick_gemini_model(names, "gemini-2.5-flash") == "gemini-3.0-flash"
+    assert pick_gemini_model(names + ["gemini-2.5-flash"], "gemini-2.5-flash") == "gemini-2.5-flash"
+    assert pick_gemini_model(["gemini-3.1-flash-preview"], "x") == "gemini-3.1-flash-preview"
+
+
+def test_workflows_are_valid_yaml():
+    import pathlib
+    import yaml
+    for f in pathlib.Path(".github/workflows").glob("*.yml"):
+        assert "jobs" in yaml.safe_load(f.read_text(encoding="utf-8")), f
+
+
+def test_gemini_skips_404_models(monkeypatch):
+    import os
+    from agents import core
+
+    class R:
+        def __init__(self, code, data=None):
+            self.status_code, self._d = code, data or {}
+
+        def json(self):
+            return self._d
+
+        def raise_for_status(self):
+            if self.status_code >= 400:
+                raise RuntimeError(self.status_code)
+
+    calls = []
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+    monkeypatch.setattr(core.requests, "get", lambda *a, **k: R(200, {"models": [
+        {"name": "models/gemini-2.5-flash", "supportedGenerationMethods": ["generateContent"]},
+        {"name": "models/gemini-3.0-flash", "supportedGenerationMethods": ["generateContent"]}]}))
+
+    def post(url, **k):
+        calls.append(url)
+        return R(404) if "2.5" in url else R(200, {"candidates": [{"content": {"parts": [{"text": "ok"}]}}]})
+    monkeypatch.setattr(core.requests, "post", post)
+    llm = core.LLM(providers=[{"name": "gemini", "model": "gemini-2.5-flash", "env_key": "GEMINI_API_KEY"}], min_interval=0)
+    assert llm.complete("hola") == "ok"
+    assert llm.complete("hola") == "ok"
+    assert sum("2.5" in c for c in calls) == 1  # kapalı model bir daha denenmez

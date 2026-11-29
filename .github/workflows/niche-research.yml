@@ -33,6 +33,7 @@ jobs:
         run: python run.py niche-research
       - name: Strateji Direktörü (anahtar varsa)
         if: env.GEMINI_API_KEY != ''
+        continue-on-error: true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -46,6 +47,7 @@ jobs:
           git diff --cached --quiet || git commit -m "Niş araştırma raporu güncellendi"
           git pull --rebase && git push
       - name: Özet
+        if: always()
         run: cat data/niche_report.md >> "$GITHUB_STEP_SUMMARY"
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
