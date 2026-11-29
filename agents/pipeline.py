@@ -1,6 +1,6 @@
 """Genel Yayın Yönetmeni: günlük üretim hattını sırayla çalıştırır.
 
-planned -> Kaynak Araştırmacı -> Yazar -> Editör (+ yeniden yazım) -> Uyum Denetçisi
+planned -> Kaynak Araştırmacı -> Yazar -> Ana Dil Editörü -> Editör (+ yeniden yazım) -> Uyum Denetçisi
         -> Görsel Tasarımcı -> SEO Uzmanı -> Yayıncı (WordPress) -> published
 """
 from __future__ import annotations
@@ -10,7 +10,7 @@ import os
 
 import requests
 
-from . import compliance, editor, image_designer, publisher, seo, source_researcher, writer
+from . import bus, compliance, editor, image_designer, native_editor, publisher, seo, source_researcher, writer
 from .core import LLM, Queue, load_config, log
 
 
@@ -34,26 +34,34 @@ def produce_one(art, cfg, llm, queue) -> None:
     lim = cfg["limits"]
     if art.status == "planned":
         source_researcher.research(art, cfg, llm)
+        bus.send("source_researcher", "writer", f"«{art.title}» için {len(art.sources)} kaynaktan olgu notu hazır.", status="done")
         queue.save()
     feedback = ""
     while True:
         writer.write(art, cfg, llm, feedback)
+        bus.send("writer", "native_editor", f"«{art.title}» taslağı hazır, ana dil kontrolüne gönderiyorum.", status="done")
+        native_editor.revise(art, cfg, llm)
         score, feedback = editor.review(art, cfg, llm)
         art.quality_score, art.review_notes = score, feedback
         if score >= lim["min_quality_score"]:
+            bus.send("editor", "compliance", f"«{art.title}» {score}/10 ile kaliteden geçti.", status="done")
             break
         art.rewrites += 1
         if art.rewrites > lim["max_rewrites"]:
             art.status = "rejected"
+            bus.send("editor", "strategy", f"«{art.title}» {art.rewrites} denemede {score}/10'da kaldı, reddedildi.\n{feedback}")
             log.warning("reddedildi (puan %.1f): %s", score, art.title)
             return
+        bus.send("editor", "writer", f"«{art.title}» {score}/10, yeniden yaz:\n{feedback}", status="done")
     problems = compliance.check(art, cfg)
     if problems:
         art.status, art.review_notes = "rejected", "; ".join(problems)
+        bus.send("compliance", "strategy", f"«{art.title}» uyum nedeniyle durduruldu: {art.review_notes}")
         log.warning("uyum reddi: %s: %s", art.title, art.review_notes)
         return
     image_designer.plan_images(art, cfg, llm)
     seo.optimize(art, cfg, llm, queue)
+    bus.send("seo", "publisher", f"«{art.title}» meta ve iç linkleri hazır, yayına alınabilir.", status="done")
     art.status = "approved"
 
 

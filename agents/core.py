@@ -163,6 +163,7 @@ class Article:
     quality_score: float = 0.0
     review_notes: str = ""
     rewrites: int = 0
+    lt_remaining: int = 0
     images: list[dict] = field(default_factory=list)
     wp_id: int | None = None
     url: str = ""

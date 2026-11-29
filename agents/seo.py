@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import re
 
+from . import bus
 from .core import LLM, Article, Queue
 
 SYSTEM = "Eres un especialista SEO en español. Respondes solo en JSON."
@@ -13,7 +14,7 @@ def optimize(art: Article, cfg: dict, llm: LLM, queue: Queue) -> Article:
     out = llm.complete_json(
         f"Título: {art.title}\nBúsqueda: {art.keyword}\nInicio del artículo:\n{art.body_md[:1500]}\n\n"
         'Devuelve {"meta_title": "máx 60 caracteres, incluye la búsqueda", '
-        '"meta_description": "140-155 caracteres, persuasiva"}', SYSTEM)
+        '"meta_description": "140-155 caracteres, persuasiva"}' + bus.notes_for("seo"), SYSTEM)
     art.meta_title = out.get("meta_title", art.title)[:65]
     art.meta_description = out.get("meta_description", "")[:160]
     art.body_md = add_internal_links(art, queue)

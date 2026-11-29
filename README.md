@@ -13,6 +13,7 @@ Plan dokümanı: [Otomatik çok dilli niş site planı](https://claude.ai/artifa
 | Anahtar Kelime Analisti | `agents/keyword_analyst.py` | Hazır |
 | Kaynak Araştırmacı | `agents/source_researcher.py` | Hazır |
 | Yazar | `agents/writer.py` | Hazır |
+| Ana Dil Editörü | `agents/native_editor.py` | Hazır |
 | Editör / Kalite Kontrol | `agents/editor.py` | Hazır |
 | Uyum Denetçisi | `agents/compliance.py` | Hazır |
 | Görsel Tasarımcı | `agents/image_designer.py` | Hazır |
@@ -20,6 +21,7 @@ Plan dokümanı: [Otomatik çok dilli niş site planı](https://claude.ai/artifa
 | Yayıncı | `agents/publisher.py` | Hazır |
 | Reklam Yerleşim | `agents/ad_placement.py` | Hazır (AdSense onayından sonra devreye girer) |
 | Genel Yayın Yönetmeni (hat) | `agents/pipeline.py` | Hazır |
+| Talimat Yönlendirici | `agents/router.py` | Hazır |
 | Analitik ve Gelir | `agents/analytics.py` | Faz 2 |
 | Sosyal Medya / Dağıtım | `agents/distributor.py` | Faz 2 |
 
@@ -27,6 +29,22 @@ Plan dokümanı: [Otomatik çok dilli niş site planı](https://claude.ai/artifa
 
 1. **Niş araştırması** (`.github/workflows/niche-research.yml`): her pazartesi ve elle çalıştırılabilir. Aday nişleri Google otomatik tamamlama, Wikipedia görüntülenme sayısı ve hedef dil/kaynak dil içerik açığına göre puanlar. Rapor: `data/niche_report.md`. Gemini anahtarı varsa Strateji Direktörü en iyi nişi seçer ve site adı önerir (`data/site_names.json`).
 2. **Günlük yayın** (`.github/workflows/daily.yml`): günde iki kez çalışır. Takvim azaldıysa yeni başlık üretir, sonra her yazı için: kaynak araştırması, yazım, editör puanı (7/10 altı yeniden yazılır, 2 denemede geçemezse reddedilir), uyum kontrolü, görseller, SEO, WordPress'e yayın. Günlük limit `config/site.yaml` içinde (`posts_per_day: 2`).
+
+## Ajanlara talimat vermek
+
+Repoda **"talimat" etiketli bir issue** açın. İsterseniz gövdenin ilk satırına `kime: writer` gibi bir ajan yazın, yoksa `kime: otomatik`. Talimat Yönlendirici işi ilgili ajan(lar)a böler. Örneğin "yazılar daha kısa olsun, günde 3 yazı" derseniz Yazar'a kalıcı not düşer, Yayıncı'nın günlük limiti değişir. Ajanlar sonucu mesaj panosuna (`data/messages.json`) yazar, özet de issue'ya yorum olarak eklenir ve issue kapanır.
+
+Ajanlar kendi aralarında da aynı panodan konuşur: Editör puan düşükse Yazar'a geri bildirim gönderir, Uyum Denetçisi durdurduğu yazıyı Strateji'ye bildirir, SEO hazır olduğunu Yayıncı'ya iletir.
+
+## Dil kalitesi
+
+Yazılar İngilizceden çevrilmez. Olgu notlarından doğrudan İspanyolca yazılır. Ardından şu adımlardan geçer:
+
+1. **Ana Dil Editörü:** İngilizceden kalma kalıpları, yapay zekâ klişelerini ve akışı düzeltir (`config/style_es.yaml`: klişe listesi, calco listesi, terim sözlüğü).
+2. **LanguageTool:** Ücretsiz yazım ve dilbilgisi denetimi yapar. Bulunan hatalar düzeltilir ve metin yeniden denetlenir.
+3. **Editör:** İçerik puanı ve ayrı bir "doğallık" puanı verir, ikisinden düşük olan geçerli sayılır. Kalan her dilbilgisi hatası puandan düşer. 7/10 altındaki yazı yayınlanmaz.
+
+Hiçbir otomatik sistem %100 hatasız metni garanti edemez. Bu katmanlar hatayı en aza indirmek ve metnin ana dilde yazılmış gibi okunmasını sağlamak içindir.
 
 ## Kurulum (bir kez)
 
