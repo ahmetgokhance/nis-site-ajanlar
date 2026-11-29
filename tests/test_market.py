@@ -112,3 +112,16 @@ def test_report_tool_section(tmp_path, monkeypatch):
     mr.write_report(mr.score(rows, m), rows, m)
     rep = (tmp_path / "market" / "report.md").read_text(encoding="utf-8")
     assert "Makale dışı fırsat" in rep and "excel plantilla" in rep
+
+
+def test_report_from_shards(tmp_path, monkeypatch):
+    import json
+    monkeypatch.setattr(mr, "DATA", tmp_path)
+    d = tmp_path / "market"
+    d.mkdir()
+    base = dict(breadth=50, pageviews=10000, gap=0.5, monetization=3, seed="x", samples=[], wiki_title="X",
+                wiki_len=1, wiki_len_en=2, group="g", date="2026-11-29")
+    (d / "cache_es.json").write_text(json.dumps({"es|excel": dict(base, lang="es", niche="excel"), "_links": {}}))
+    (d / "cache_de.json").write_text(json.dumps({"de|excel": dict(base, lang="de", niche="excel")}))
+    ranked = mr.report_from_shards(mr.load_market(include_discovered=False))
+    assert [r["lang"] for r in ranked] == ["de", "es"] and (d / "report.md").exists()

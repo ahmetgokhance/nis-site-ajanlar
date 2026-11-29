@@ -213,13 +213,15 @@ def estimate(r: dict, m: dict, en_row: dict | None) -> dict:
 
 # ------------------------------------------------------------ Çalıştır
 
-def run(m: dict | None = None, llm: LLM | None = None, langs: list[str] | None = None) -> list[dict]:
+def run(m: dict | None = None, llm: LLM | None = None, langs: list[str] | None = None,
+        shard: bool = False) -> list[dict]:
     m = m or load_market()
     st = m.get("settings", {})
     pause, days = st.get("autocomplete_pause", 1.0), st.get("pageview_days", 90)
+    # shard: paralel iş, her dil kendi önbellek dosyasına yazar; rapor sonra birleştirilir
     langs = langs or list(m["languages"])
     llm = llm if llm is not None else LLM.from_config(_site_cfg())
-    cache_path = out_dir() / "cache.json"
+    cache_path = out_dir() / (f"cache_{'_'.join(langs)}.json" if shard else "cache.json")
     cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {}
     fresh = (dt.date.today() - dt.timedelta(days=CACHE_DAYS)).isoformat()
 
@@ -279,11 +281,31 @@ def run(m: dict | None = None, llm: LLM | None = None, langs: list[str] | None =
                     s["araç_araması"] = rec["tool_breadth"]
                 _save(cache_path, cache)
 
+    if shard:
+        return []
     rows = [v for k, v in cache.items() if not k.startswith("_") and v["lang"] in langs]
     ranked = score(rows, m)
     write_report(ranked, rows, m)
     if ranked:
         activity.summary(ölçülen_çift=len(rows), en_iyi=f"{ranked[0]['niche']} ({ranked[0]['lang']})")
+    return ranked
+
+
+def report_from_shards(m: dict | None = None) -> list[dict]:
+    """Paralel dil işlerinin önbelleklerini birleştirip tek rapor yazar."""
+    m = m or load_market()
+    keys = {n["key"] for n in m["niches"]}
+    rows = {}
+    for f in sorted(out_dir().glob("cache*.json")):
+        for k, v in json.loads(f.read_text(encoding="utf-8")).items():
+            if not k.startswith("_") and v.get("niche") in keys and v.get("lang") in m["languages"]:
+                if k not in rows or v.get("date", "") >= rows[k].get("date", ""):
+                    rows[k] = v
+    rows_l = list(rows.values())
+    ranked = score(rows_l, m)
+    write_report(ranked, rows_l, m)
+    if ranked:
+        activity.summary(ölçülen_çift=len(rows_l), en_iyi=f"{ranked[0]['niche']} ({ranked[0]['lang']})")
     return ranked
 
 
