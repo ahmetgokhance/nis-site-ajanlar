@@ -3,6 +3,8 @@
 - ADSENSE_CLIENT (ca-pub-...) tanımlıysa yazı içine reklam birimleri ekler:
   2. ara başlıktan önce ve "Preguntas frecuentes" bölümünden önce. Auto Ads açıksa Google
   ayrıca kendisi yerleştirir; bu iki nokta yüksek görünürlüklü sabit yerlerdir.
+- Yoğunluk kuralları (Google spam güncellemeleri sonrası yayıncı ağlarının önerisi):
+  500 kelimeden kısa sayfaya reklam konmaz; her ~400 kelimeye en fazla 1 sabit birim düşer.
 - ads.txt dosyasının sitede olup olmadığını kontrol eder ve içeriğini üretir.
 """
 from __future__ import annotations
@@ -20,7 +22,18 @@ LOADER = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/ad
           'crossorigin="anonymous"></script>')
 
 
-def insert_ads(html: str, client: str | None = None, slot: str | None = None) -> str:
+MIN_WORDS = 500
+WORDS_PER_UNIT = 400
+
+
+def word_count(html: str) -> int:
+    return len(re.sub(r"<[^>]+>", " ", html).split())
+
+
+def insert_ads(html: str, client: str | None = None, slot: str | None = None, min_words: int = MIN_WORDS) -> str:
+    words = word_count(html)
+    if words < min_words:
+        return html
     client = client or os.environ.get("ADSENSE_CLIENT")
     slot = slot or os.environ.get("ADSENSE_SLOT_INARTICLE")
     if not client or not slot:
@@ -33,6 +46,7 @@ def insert_ads(html: str, client: str | None = None, slot: str | None = None) ->
     faq = re.search(r"<h2[^>]*>\s*Preguntas frecuentes", html, re.I)
     if faq and faq.start() not in points:
         points.append(faq.start())
+    points = points[:max(1, words // WORDS_PER_UNIT)] if min_words else points
     for p in sorted(points, reverse=True):
         html = html[:p] + unit + html[p:]
     return LOADER.format(client=client) + html if points else html
