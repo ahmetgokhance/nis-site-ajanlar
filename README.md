@@ -28,6 +28,15 @@ Plan dokümanı: [Otomatik çok dilli niş site planı](https://claude.ai/artifa
 1. **Niş araştırması** (`.github/workflows/niche-research.yml`): her pazartesi ve elle çalıştırılabilir. Aday nişleri Google otomatik tamamlama, Wikipedia görüntülenme sayısı ve hedef dil/kaynak dil içerik açığına göre puanlar. Rapor: `data/niche_report.md`. Gemini anahtarı varsa Strateji Direktörü en iyi nişi seçer ve site adı önerir (`data/site_names.json`).
 2. **Günlük yayın** (`.github/workflows/daily.yml`): günde iki kez çalışır. Takvim azaldıysa yeni başlık üretir, sonra her yazı için: kaynak araştırması, yazım, editör puanı (7/10 altı yeniden yazılır, 2 denemede geçemezse reddedilir), uyum kontrolü, görseller, SEO, WordPress'e yayın. Günlük limit `config/site.yaml` içinde (`posts_per_day: 2`).
 
+## İzleme paneli
+
+Her çalışmada ajanlar ne yaptıklarını adım adım `data/runs/` klasörüne yazar (hangi ajan, hangi yazı, puan, süre, hata). Bunu iki yerden takip edebilirsiniz:
+
+- **Web paneli** (`docs/index.html`, ücretsiz GitHub Pages): canlı "şu an ne çalışıyor", 14 ajanın son işi, tüm geçmiş (adım adım zaman çizelgesi ve terminal görünümü), yazılar ve niş raporu. Açmak için bir kez: **Settings > Pages > Build and deployment > Source: Deploy from a branch**, Branch: `main`, klasör: `/docs`, **Save**. Birkaç dakika sonra adres: `https://<kullanıcı>.github.io/nis-site-ajanlar/`
+- **Terminal**: `git pull` sonra `python run.py durum` (son 10 çalışma) veya `python run.py durum <id>` (bir çalışmanın tüm adımları).
+
+Not: repo herkese açık olduğu için panel adresi de herkese açıktır (zaten repodaki verileri gösterir; şifre veya anahtar içermez).
+
 ## Kurulum (bir kez)
 
 GitHub reposunda **Settings > Secrets and variables > Actions**:

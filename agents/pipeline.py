@@ -10,8 +10,9 @@ import os
 
 import requests
 
-from . import compliance, editor, image_designer, publisher, seo, source_researcher, writer
+from . import activity, compliance, editor, image_designer, publisher, seo, source_researcher, writer
 from .core import LLM, Queue, load_config, log
+from .editor import word_count
 
 
 def notify(text: str) -> None:
@@ -33,12 +34,25 @@ def published_today(queue: Queue) -> int:
 def produce_one(art, cfg, llm, queue) -> None:
     lim = cfg["limits"]
     if art.status == "planned":
-        source_researcher.research(art, cfg, llm)
+        with activity.step("source_researcher", "Kaynaklar araştırıldı", yazı=art.title) as s:
+            source_researcher.research(art, cfg, llm)
+            s["kaynak_sayısı"] = len(art.sources)
+            s["kaynaklar"] = [x.get("title") or x.get("url", "") for x in art.sources]
         queue.save()
     feedback = ""
     while True:
-        writer.write(art, cfg, llm, feedback)
-        score, feedback = editor.review(art, cfg, llm)
+        deneme = art.rewrites + 1
+        with activity.step("writer", "Yazı yazıldı" if deneme == 1 else "Yazı yeniden yazıldı",
+                           yazı=art.title, deneme=deneme) as s:
+            writer.write(art, cfg, llm, feedback)
+            s["kelime"] = word_count(art.body_md)
+        with activity.step("editor", "Kalite puanı verildi", yazı=art.title) as s:
+            score, feedback = editor.review(art, cfg, llm)
+            s["puan"] = score
+            s["eşik"] = lim["min_quality_score"]
+            s["notlar"] = feedback
+            if score < lim["min_quality_score"]:
+                s["_status"] = "warning"
         art.quality_score, art.review_notes = score, feedback
         if score >= lim["min_quality_score"]:
             break
@@ -47,13 +61,22 @@ def produce_one(art, cfg, llm, queue) -> None:
             art.status = "rejected"
             log.warning("reddedildi (puan %.1f): %s", score, art.title)
             return
-    problems = compliance.check(art, cfg)
+    with activity.step("compliance", "Uyum kontrolü yapıldı", yazı=art.title) as s:
+        problems = compliance.check(art, cfg)
+        s["sorunlar"] = problems or "yok"
+        if problems:
+            s["_status"] = "warning"
     if problems:
         art.status, art.review_notes = "rejected", "; ".join(problems)
         log.warning("uyum reddi: %s: %s", art.title, art.review_notes)
         return
-    image_designer.plan_images(art, cfg, llm)
-    seo.optimize(art, cfg, llm, queue)
+    with activity.step("image_designer", "Görseller planlandı", yazı=art.title) as s:
+        image_designer.plan_images(art, cfg, llm)
+        s["görsel_sayısı"] = len(art.images)
+    with activity.step("seo", "SEO optimizasyonu yapıldı", yazı=art.title) as s:
+        seo.optimize(art, cfg, llm, queue)
+        s["meta_başlık"] = art.meta_title
+        s["meta_açıklama"] = art.meta_description
     art.status = "approved"
 
 
@@ -61,6 +84,7 @@ def run_daily(cfg: dict | None = None) -> dict:
     cfg = cfg or load_config()
     llm, queue = LLM.from_config(cfg), Queue()
     quota = min(cfg["limits"]["posts_per_day"], cfg["limits"]["max_posts_per_day"]) - published_today(queue)
+    log.info("bugünkü yayın kotası: %d yazı", max(quota, 0))
     stats = {"produced": 0, "published": 0, "rejected": 0}
     try:
         wp = publisher.WordPress()
@@ -80,10 +104,15 @@ def run_daily(cfg: dict | None = None) -> dict:
             if art.status == "rejected":
                 stats["rejected"] += 1
             elif art.status == "approved" and wp:
-                publisher.publish(art, wp)
+                with activity.step("publisher", "WordPress'te yayınlandı", yazı=art.title) as s:
+                    publisher.publish(art, wp)
+                    s["adres"] = art.url
+                    s["reklam"] = "açık" if os.environ.get("ADSENSE_CLIENT") else "AdSense onayı bekleniyor"
                 stats["published"] += 1
                 quota -= 1
             elif art.status == "approved":
+                with activity.step("publisher", "Yayın bekliyor (WordPress bağlı değil)", yazı=art.title) as s:
+                    s["_status"] = "skipped"
                 quota -= 1
         except Exception as e:
             notify(f"Hata, hat durduruldu: {art.title}: {e}")
@@ -92,5 +121,6 @@ def run_daily(cfg: dict | None = None) -> dict:
         queue.save()
     if stats["rejected"] >= 3:
         notify(f"Uyarı: bugün {stats['rejected']} yazı kalite/uyum kontrolünden geçemedi.")
+    activity.summary(üretilen=stats["produced"], yayınlanan=stats["published"], reddedilen=stats["rejected"])
     log.info("günlük özet: %s", stats)
     return stats

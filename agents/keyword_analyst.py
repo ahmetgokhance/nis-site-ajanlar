@@ -4,6 +4,7 @@ from __future__ import annotations
 import string
 import time
 
+from . import activity
 from .core import LLM, Article, Queue, load_config, log, slugify
 from .niche_researcher import autocomplete, is_blocked
 
@@ -32,21 +33,31 @@ def plan(cfg: dict | None = None, llm: LLM | None = None, target: int = 60) -> i
         raise SystemExit("Önce niş seçilmeli (strategy).")
     queue = Queue()
     existing = {a.keyword for a in queue.items}
-    searches = [q for q in expand(niche, lang) if not is_blocked(q, cfg["compliance"]["blocked_topics"])]
+    with activity.step("keyword_analyst", "Gerçek aramalar toplandı", niş=niche) as s:
+        searches = [q for q in expand(niche, lang) if not is_blocked(q, cfg["compliance"]["blocked_topics"])]
+        s["arama_sayısı"] = len(searches)
+        s["örnekler"] = searches[:10]
     llm = llm or LLM.from_config(cfg)
-    out = llm.complete_json(
-        f"Nicho: {niche}\nBúsquedas reales de Google:\n" + "\n".join(searches)
-        + f"\n\nCrea hasta {target} artículos distintos (sin canibalización) que respondan a estas búsquedas. "
-          "Agrúpalos en 4-8 clusters temáticos. Para cada uno: "
-          '{"title": "título atractivo en español", "keyword": "búsqueda principal", '
-          '"intent": "informational|commercial", "cluster": "nombre del cluster"}. '
-          'Devuelve {"articles": [...]}. Excluye temas de salud, finanzas o legales.', SYSTEM)
-    added = 0
-    for a in out.get("articles", []):
-        if a["keyword"] in existing or is_blocked(a["title"], cfg["compliance"]["blocked_topics"]):
-            continue
-        added += queue.add(Article(slug=slugify(a["title"]), title=a["title"], keyword=a["keyword"],
+    with activity.step("keyword_analyst", "İçerik takvimi oluşturuldu", niş=niche) as s:
+        out = llm.complete_json(
+            f"Nicho: {niche}\nBúsquedas reales de Google:\n" + "\n".join(searches)
+            + f"\n\nCrea hasta {target} artículos distintos (sin canibalización) que respondan a estas búsquedas. "
+              "Agrúpalos en 4-8 clusters temáticos. Para cada uno: "
+              '{"title": "título atractivo en español", "keyword": "búsqueda principal", '
+              '"intent": "informational|commercial", "cluster": "nombre del cluster"}. '
+              'Devuelve {"articles": [...]}. Excluye temas de salud, finanzas o legales.', SYSTEM)
+        added, titles = 0, []
+        for a in out.get("articles", []):
+            if a["keyword"] in existing or is_blocked(a["title"], cfg["compliance"]["blocked_topics"]):
+                continue
+            ok = queue.add(Article(slug=slugify(a["title"]), title=a["title"], keyword=a["keyword"],
                                    intent=a.get("intent", "informational"), cluster=a.get("cluster", "")))
-    queue.save()
+            added += ok
+            if ok:
+                titles.append(a["title"])
+        queue.save()
+        s["eklenen_başlık"] = added
+        s["başlıklar"] = titles
+    activity.summary(eklenen_başlık=added)
     log.info("%d yeni başlık takvime eklendi", added)
     return added

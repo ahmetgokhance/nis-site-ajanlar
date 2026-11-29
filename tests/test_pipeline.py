@@ -45,3 +45,19 @@ def test_daily_pipeline_without_wordpress(tmp_path, monkeypatch):
     assert art.sources and art.sources[0]["license"] == "CC BY-SA 4.0"
     assert art.images[0]["role"] == "cover" and "pollinations" in art.images[0]["source_url"]
     assert art.meta_title == "Bonsái: guía"
+
+
+def test_daily_pipeline_records_agent_steps(tmp_path, monkeypatch):
+    from agents import activity
+    test_daily_pipeline_without_wordpress(tmp_path, monkeypatch)  # kayıtsız çalışma da sorunsuz
+    q = core.Queue(tmp_path / "queue.json")
+    q.add(core.Article(slug="podar-bonsai", title="Cómo podar un bonsái", keyword="podar bonsái"))
+    q.save()
+    with activity.run("daily", "Günlük yayın") as r:
+        pipeline.run_daily()
+    agents = [s["agent"] for s in r.data["steps"]]
+    # önce bekleyen onaylı yazı (WordPress yok, atlandı), sonra yeni yazı uçtan uca
+    assert agents == ["publisher", "source_researcher", "writer", "editor", "compliance", "image_designer", "seo", "publisher"]
+    assert r.data["steps"][3]["details"]["puan"] == 8.5
+    assert r.data["steps"][-1]["status"] == "skipped"
+    assert r.data["summary"]["üretilen"] == 1
