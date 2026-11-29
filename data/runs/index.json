@@ -1,5 +1,24 @@
 [
  {
+  "id": "20261129-220129-market-report",
+  "kind": "market-report",
+  "title": "Pazar raporu (birleştirme)",
+  "status": "success",
+  "started_at": "2026-11-29T22:01:29+00:00",
+  "finished_at": "2026-11-29T22:01:29+00:00",
+  "github_url": "https://github.com/ahmetgokhance/nis-site-ajanlar/actions/runs/46314419959",
+  "summary": {
+   "ölçülen_çift": 660,
+   "en_iyi": "excel (nl)"
+  },
+  "error": "",
+  "duration_s": 0,
+  "steps": 0,
+  "failed_steps": 0,
+  "messages": 0,
+  "agents": []
+ },
+ {
   "id": "20261129-203323-topic-scout",
   "kind": "topic-scout",
   "title": "Yeni niş adayı keşfi",
