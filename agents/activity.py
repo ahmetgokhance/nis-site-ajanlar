@@ -34,6 +34,7 @@ AGENTS = {
     "keyword_analyst": "Anahtar Kelime Analisti",
     "source_researcher": "Kaynak Araştırmacı",
     "writer": "Yazar",
+    "native_editor": "Ana Dil Editörü",
     "editor": "Editör / Kalite Kontrol",
     "compliance": "Uyum Denetçisi",
     "image_designer": "Görsel Tasarımcı",
@@ -41,6 +42,8 @@ AGENTS = {
     "publisher": "Yayıncı",
     "ad_placement": "Reklam Yerleşim",
     "pipeline": "Genel Yayın Yönetmeni",
+    "owner": "Gökhan (sahip)",
+    "router": "Talimat Yönlendirici",
     "analytics": "Analitik ve Gelir",
     "distributor": "Sosyal Medya / Dağıtım",
 }
@@ -99,6 +102,7 @@ class Run:
         row["duration_s"] = round(time.time() - self._t0)
         row["steps"] = len(self.data["steps"])
         row["failed_steps"] = sum(1 for s in self.data["steps"] if s["status"] == "error")
+        row["messages"] = len(self.data.get("messages", []))
         row["agents"] = sorted({s["agent"] for s in self.data["steps"]})
         index = [r for r in index if r.get("id") != row["id"]]
         index.insert(0, row)
@@ -188,6 +192,18 @@ def step(agent: str, action: str, **details: Any) -> Iterator[dict]:
         s["details"] = {k: _short(v) for k, v in info.items()}
         r.agent = prev_agent
         r.save()
+
+
+def message(from_agent: str, to_agent: str, text: str, **extra: Any) -> None:
+    """Ajanlar arası (veya sahibi "owner" ile) bir mesajı çalışmanın kaydına ekler."""
+    r = _current
+    if r is None:
+        return
+    msg = {"t": now(), "from": from_agent, "to": to_agent, "body": str(text)[:2000]}
+    msg.update({k: _short(v) for k, v in extra.items()})
+    r.data.setdefault("messages", []).append(msg)
+    r.event(f"→ {AGENTS.get(to_agent, to_agent)}: {str(text)[:300]}", agent=from_agent)
+    r.save()
 
 
 def summary(**values: Any) -> None:

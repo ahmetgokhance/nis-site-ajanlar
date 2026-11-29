@@ -95,6 +95,13 @@ th{color:var(--muted);font-weight:600;font-size:13px;border-top:0}
 .err-box{background:var(--err-bg);color:var(--err);border-radius:8px;padding:10px;margin:8px 0;overflow-wrap:anywhere}
 .notice{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:12px;margin-bottom:16px}
 .help li{margin-bottom:6px}
+textarea{width:100%;font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
+.msg{padding:10px 0;border-top:1px solid var(--line)}
+.msg:first-child{border-top:0}
+.msg .hd{font-size:13px;color:var(--muted)}
+.msg .hd b{color:var(--ink)}
+.msg .bd{margin-top:2px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.owner .bd{border-left:3px solid var(--accent);padding-left:8px}
 @media (max-width:600px){.top h1{font-size:16px}.run{flex-wrap:wrap}}
 </style>
 </head>
@@ -110,6 +117,7 @@ th{color:var(--muted);font-weight:600;font-size:13px;border-top:0}
     <nav id="tabs">
       <button data-tab="overview" class="on">Genel bakış</button>
       <button data-tab="history">Geçmiş</button>
+      <button data-tab="chat">Ajan yazışmaları</button>
       <button data-tab="posts">Yazılar</button>
       <button data-tab="niche">Niş raporu</button>
       <button data-tab="help">Nasıl çalışır?</button>
@@ -145,6 +153,21 @@ th{color:var(--muted);font-weight:600;font-size:13px;border-top:0}
       <div id="history"></div>
     </div>
     <div class="card" id="agent-log" hidden></div>
+  </section>
+
+  <section data-panel="chat" hidden>
+    <div class="card">
+      <h2>Ajanlara talimat ver</h2>
+      <p class="muted" style="margin-top:-6px;font-size:13px">Talimatınızı yazın, isterseniz bir ajan seçin. "Gönder" GitHub'da hazır doldurulmuş bir talimat sayfası açar; orada <b>Submit new issue</b> deyince ajanlar alır ve ilgili ajana yönlendirir. Ajan seçmezseniz Talimat Yönlendirici kime gideceğine kendisi karar verir. Sonuç, aynı sayfaya yorum olarak yazılır ve burada da görünür.</p>
+      <div class="filters"><select id="cmd-to"><option value="">Kime gitsin? (otomatik)</option></select></div>
+      <textarea id="cmd-text" rows="3" placeholder="Örn. Bu hafta yazılarda daha çok ürün karşılaştırması olsun."></textarea>
+      <div style="margin-top:8px"><button id="cmd-send">Gönder</button></div>
+    </div>
+    <div class="card">
+      <h2>Ajanlar arası yazışmalar</h2>
+      <div class="filters"><select id="f-chat"><option value="">Tüm ajanlar</option></select></div>
+      <div id="chat"></div>
+    </div>
   </section>
 
   <section data-panel="posts" hidden>
@@ -200,15 +223,15 @@ const LOCAL = !/github\.io$/.test(location.hostname) && location.protocol.starts
 
 const AGENTS = {
   strategy: "Strateji Direktörü", niche_researcher: "Niş Araştırmacı", keyword_analyst: "Anahtar Kelime Analisti",
-  source_researcher: "Kaynak Araştırmacı", writer: "Yazar", editor: "Editör / Kalite Kontrol",
+  source_researcher: "Kaynak Araştırmacı", writer: "Yazar", native_editor: "Ana Dil Editörü", editor: "Editör / Kalite Kontrol",
   compliance: "Uyum Denetçisi", image_designer: "Görsel Tasarımcı", seo: "SEO Uzmanı", publisher: "Yayıncı",
   ad_placement: "Reklam Yerleşim", pipeline: "Genel Yayın Yönetmeni", analytics: "Analitik ve Gelir",
-  distributor: "Sosyal Medya / Dağıtım",
+  distributor: "Sosyal Medya / Dağıtım", router: "Talimat Yönlendirici", owner: "Gökhan (sahip)",
 };
 const AGENT_ROLE = {
   strategy: "Nişi ve site adını seçer", niche_researcher: "Talebi ve içerik açığını ölçer",
   keyword_analyst: "Gerçek aramalardan yazı takvimi çıkarır", source_researcher: "Güvenilir kaynaklardan olgu toplar",
-  writer: "Özgün yazıyı yazar", editor: "Puan verir, zayıfsa yeniden yazdırır", compliance: "Yasaklı konu ve kopya kontrolü",
+  writer: "Özgün yazıyı yazar", native_editor: "Dili doğal ve hatasız yapar", router: "Talimatlarınızı doğru ajana iletir", editor: "Puan verir, zayıfsa yeniden yazdırır", compliance: "Yasaklı konu ve kopya kontrolü",
   image_designer: "Kapak ve içerik görselleri", seo: "Başlık, açıklama, iç linkler", publisher: "WordPress'e yayınlar",
   ad_placement: "Reklamları yerleştirir", pipeline: "Tüm hattı sırayla yönetir", analytics: "Faz 2: trafik ve gelir",
   distributor: "Faz 2: sosyal medya",
@@ -244,15 +267,17 @@ async function getJSON(name) {
 }
 
 // ---------------------------------------------------------------- durum
-const state = {index: [], runs: {}, queue: [], niche: [], live: null, loadedAt: null};
+const state = {index: [], runs: {}, queue: [], niche: [], bus: [], live: null, loadedAt: null};
 
 async function load() {
   $("#updated").textContent = "yükleniyor…";
-  const [index, queue, niche] = await Promise.all([getJSON("runs/index.json"), getJSON("queue.json"), getJSON("niche_report.json")]);
+  const [index, queue, niche, bus] = await Promise.all([getJSON("runs/index.json"), getJSON("queue.json"),
+    getJSON("niche_report.json"), getJSON("messages.json")]);
   state.index = index || []; state.queue = queue || []; state.niche = niche || [];
+  state.bus = Array.isArray(bus) ? bus : (bus && (bus.messages || bus.items)) || [];
   state.loadedAt = new Date();
   // Ajan kartları için son birkaç çalışmanın ayrıntısını yükle
-  await Promise.all(state.index.slice(0, 12).map(r => loadRun(r.id)));
+  await Promise.all(state.index.filter((r, i) => i < 12 || (r.messages && i < 40)).map(r => loadRun(r.id)));
   render();
   loadLive();
 }
@@ -298,7 +323,7 @@ function render() {
   $("#notice").innerHTML = state.index.length ? "" :
     `<div class="notice">Henüz kayıtlı çalışma yok. Ajanlar ilk kez çalıştığında (ör. GitHub'da <b>Actions › Niş araştırması › Run workflow</b>) burası dolmaya başlar.</div>`;
   renderKpis(); renderAgents(); renderRuns($("#recent"), state.index.slice(0, 6));
-  fillFilters(); renderHistory(); renderPosts(); renderNiche();
+  fillFilters(); renderHistory(); renderPosts(); renderNiche(); renderChat();
 }
 
 function renderLive() {
@@ -360,7 +385,7 @@ function lastStepByAgent() {
 
 function renderAgents() {
   const last = lastStepByAgent();
-  $("#agents").innerHTML = Object.entries(AGENTS).map(([k, name]) => {
+  $("#agents").innerHTML = Object.entries(AGENTS).filter(([k]) => k !== "owner").map(([k, name]) => {
     const s = last[k];
     const line = s ? `${esc(s.action)}${s.details && s.details["yazı"] ? ": " + esc(s.details["yazı"]) : s.details && s.details["niş"] ? ": " + esc(s.details["niş"]) : ""}` : esc(AGENT_ROLE[k]);
     return `<div class="agent" data-agent="${k}" tabindex="0">
@@ -393,6 +418,8 @@ function fillFilters() {
   fill($("#f-status"), Object.keys(STATUS), STATUS);
   fill($("#f-agent"), Object.keys(AGENTS), AGENTS);
   fill($("#f-post"), Object.keys(POST_STATUS), POST_STATUS);
+  fill($("#f-chat"), Object.keys(AGENTS), AGENTS);
+  fill($("#cmd-to"), Object.keys(AGENTS).filter(k => k !== "owner"), AGENTS);
 }
 
 async function renderHistory() {
@@ -473,6 +500,41 @@ function renderNiche() {
     : `<div class="empty">Niş araştırması henüz çalışmadı.</div>`;
 }
 
+// ---------------------------------------------------------------- yazışmalar
+// Mesajlar iki yerden gelir: ortak mesaj dosyası (data/messages.json) ve çalışma kayıtları.
+function normMsg(m, run) {
+  return {t: m.t || m.time || m.created_at || "", from: m.from || m.sender || "", to: m.to || m.recipient || "",
+          body: m.body || m.text || m.message || "", status: m.status || "", run: m.run_id || run || "",
+          subject: m.subject || m.yazı || ""};
+}
+function allMessages() {
+  const seen = new Set(), out = [];
+  const add = m => { const k = m.from + "|" + m.to + "|" + m.body; if (!seen.has(k)) { seen.add(k); out.push(m); } };
+  state.bus.forEach(m => add(normMsg(m)));
+  Object.values(state.runs).forEach(r => (r.messages || []).forEach(m => add(normMsg(m, r.id))));
+  return out.sort((a, b) => String(b.t).localeCompare(String(a.t)));
+}
+function renderChat() {
+  const f = $("#f-chat").value;
+  const msgs = allMessages().filter(m => !f || m.from === f || m.to === f).slice(0, 200);
+  const name = k => esc(AGENTS[k] || k || "?");
+  $("#chat").innerHTML = msgs.length ? msgs.map(m => `<div class="msg ${m.from === "owner" ? "owner" : ""}">
+      <div class="hd"><b>${name(m.from)}</b> → <b>${name(m.to)}</b> · ${fmtTime(m.t)}${m.subject ? " · " + esc(m.subject) : ""}
+        ${m.status ? " " + badge(m.status === "done" ? "success" : "running", {success: "tamamlandı", running: "açık"}) : ""}
+        ${m.run ? ` · <a href="#" data-run="${esc(m.run)}">çalışmayı aç</a>` : ""}</div>
+      <div class="bd">${esc(m.body)}</div></div>`).join("")
+    : `<div class="empty">Henüz ajanlar arası mesaj yok. Ajanlar birbirine iş devrettiğinde ya da siz talimat verdiğinizde burada görünür.</div>`;
+}
+$("#f-chat").addEventListener("change", renderChat);
+$("#cmd-send").addEventListener("click", () => {
+  const text = $("#cmd-text").value.trim(), to = $("#cmd-to").value;
+  if (!text) { $("#cmd-text").focus(); return; }
+  const title = "Talimat: " + text.slice(0, 60) + (text.length > 60 ? "…" : "");
+  const body = `kime: ${to || "otomatik"}\n\n${text}`;
+  const url = `https://github.com/${REPO.owner}/${REPO.repo}/issues/new?labels=talimat&title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+  window.open(url, "_blank", "noopener");
+});
+
 // ---------------------------------------------------------------- olaylar
 function showTab(t) {
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
@@ -484,7 +546,7 @@ $("#tabs").addEventListener("click", e => { const b = e.target.closest("button")
 $("#f-post").addEventListener("change", renderPosts);
 document.addEventListener("click", e => {
   const v = e.target.closest("[data-view]"); if (v) return openRun($("#sheet").dataset.current, v.dataset.view);
-  const run = e.target.closest("[data-run]"); if (run) return openRun(run.dataset.run);
+  const run = e.target.closest("[data-run]"); if (run) { e.preventDefault(); return openRun(run.dataset.run); }
   const ag = e.target.closest("[data-agent]");
   if (ag) { $("#f-agent").value = ag.dataset.agent; $("#f-kind").value = ""; $("#f-status").value = ""; showTab("history"); renderHistory(); window.scrollTo(0, 0); return; }
   if (e.target.closest("[data-close]") || e.target === $("#overlay")) $("#overlay").classList.remove("on");

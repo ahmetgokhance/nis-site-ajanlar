@@ -53,3 +53,13 @@ def test_status_cli(tmp_path, monkeypatch, capsys):
     status.main([r.data["id"]])
     out = capsys.readouterr().out
     assert "[Yayıncı] Yayınlandı" in out and "https://ornek.com/a" in out
+
+
+def test_agent_messages_recorded(tmp_path, monkeypatch):
+    monkeypatch.setattr(core, "DATA", tmp_path)
+    with activity.run("daily", "Günlük yayın") as r:
+        activity.message("editor", "writer", "Giriş paragrafını kısalt", yazı="Bonsái")
+    assert r.data["messages"][0]["from"] == "editor" and r.data["messages"][0]["yazı"] == "Bonsái"
+    assert any(e["agent"] == "editor" and "Yazar" in e["msg"] for e in r.data["events"])
+    index = json.loads((tmp_path / "runs" / "index.json").read_text(encoding="utf-8"))
+    assert index[0]["messages"] == 1
