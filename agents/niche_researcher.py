@@ -15,6 +15,7 @@ import math
 import time
 from urllib.parse import quote
 
+from . import activity
 from .core import DATA, http_get, load_config, log
 
 AUTOCOMPLETE = "https://suggestqueries.google.com/complete/search"
@@ -99,16 +100,22 @@ def run(cfg: dict | None = None, limit: int | None = None) -> list[dict]:
         if is_blocked(seed, blocked):
             continue
         log.info("araştırılıyor: %s", seed)
-        breadth, sugg = demand_breadth(seed, lang, nr["modifiers"])
-        lt, ls = wiki_length(c[f"wiki_{lang}"], lang), wiki_length(c[f"wiki_{src}"], src)
-        rows.append({
-            "niche": seed, "en": c["en"], "breadth": breadth,
-            "pageviews_90d": wiki_pageviews(c[f"wiki_{lang}"], lang),
-            "wiki_len_target": lt, "wiki_len_source": ls, "gap": content_gap(lt, ls),
-            "sample_queries": sugg[:15],
-        })
+        with activity.step("niche_researcher", "Niş incelendi", niş=seed) as s:
+            breadth, sugg = demand_breadth(seed, lang, nr["modifiers"])
+            lt, ls = wiki_length(c[f"wiki_{lang}"], lang), wiki_length(c[f"wiki_{src}"], src)
+            row = {
+                "niche": seed, "en": c["en"], "breadth": breadth,
+                "pageviews_90d": wiki_pageviews(c[f"wiki_{lang}"], lang),
+                "wiki_len_target": lt, "wiki_len_source": ls, "gap": content_gap(lt, ls),
+                "sample_queries": sugg[:15],
+            }
+            s.update({"otomatik_tamamlama": breadth, "görüntülenme_90g": row["pageviews_90d"],
+                      "içerik_açığı": f"%{round(100 * row['gap'])}"})
+        rows.append(row)
     rows = [r for r in score(rows)]
     write_report(rows, lang)
+    activity.summary(incelenen_niş=len(rows), en_iyi=rows[0]["niche"] if rows else "",
+                     en_iyi_puan=rows[0]["score"] if rows else 0)
     return rows
 
 
