@@ -41,8 +41,13 @@ def demand_breadth(seed: str, lang: str, modifiers: list[str], pause: float = 1.
 
 
 def wiki_length(title: str, lang: str) -> int:
-    r = http_get(WIKI_API.format(lang=lang), params={
-        "action": "query", "titles": title, "prop": "info", "redirects": 1, "format": "json"})
+    """Makale uzunluğu (bayt). Hata olursa -1 (bilinmiyor)."""
+    try:
+        r = http_get(WIKI_API.format(lang=lang), params={
+            "action": "query", "titles": title, "prop": "info", "redirects": 1, "format": "json"})
+    except RuntimeError as e:
+        log.warning("wikipedia uzunluk alınamadı (%s/%s): %s", lang, title, e)
+        return -1
     pages = r.json().get("query", {}).get("pages", {})
     for p in pages.values():
         return int(p.get("length", 0))
@@ -62,8 +67,8 @@ def wiki_pageviews(title: str, lang: str, days: int = 90) -> int:
 
 
 def content_gap(len_target: int, len_source: int) -> float:
-    """0 = hedef dilde kaynak kadar içerik var, 1 = hiç yok."""
-    if len_source <= 0:
+    """0 = hedef dilde kaynak kadar içerik var, 1 = hiç yok. Veri yoksa 0 (temkinli)."""
+    if len_source <= 0 or len_target < 0:
         return 0.0
     return round(max(0.0, 1.0 - len_target / len_source), 3)
 
@@ -99,8 +104,13 @@ def run(cfg: dict | None = None, limit: int | None = None) -> list[dict]:
         if is_blocked(seed, blocked):
             continue
         log.info("araştırılıyor: %s", seed)
-        breadth, sugg = demand_breadth(seed, lang, nr["modifiers"])
-        lt, ls = wiki_length(c[f"wiki_{lang}"], lang), wiki_length(c[f"wiki_{src}"], src)
+        try:
+            breadth, sugg = demand_breadth(seed, lang, nr["modifiers"])
+            lt, ls = wiki_length(c[f"wiki_{lang}"], lang), wiki_length(c[f"wiki_{src}"], src)
+            time.sleep(1)
+        except Exception as e:  # tek niş hatası tüm araştırmayı düşürmesin
+            log.warning("niş atlandı (%s): %s", seed, e)
+            continue
         rows.append({
             "niche": seed, "en": c["en"], "breadth": breadth,
             "pageviews_90d": wiki_pageviews(c[f"wiki_{lang}"], lang),

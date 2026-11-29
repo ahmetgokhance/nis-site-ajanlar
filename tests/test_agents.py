@@ -104,3 +104,31 @@ def test_render_html_removes_unplaced_markers(monkeypatch):
     art = Article(slug="s", title="t", keyword="k", body_md="## A\ntexto\n\n[IMAGEN: un bonsái]\n\n| a | b |\n|---|---|\n| 1 | 2 |")
     html = render_html(art, {})
     assert "IMAGEN" not in html and "<table>" in html
+
+
+def test_wiki_failure_does_not_crash(monkeypatch):
+    def boom(*a, **k):
+        raise RuntimeError("HTTP 429")
+    monkeypatch.setattr(niche_researcher, "http_get", boom)
+    assert niche_researcher.wiki_length("Bonsai", "en") == -1
+    assert niche_researcher.content_gap(-1, 5000) == 0.0
+    assert niche_researcher.wiki_pageviews("Bonsai", "es") == 0
+
+
+def test_run_skips_failing_candidate(tmp_path, monkeypatch):
+    cfg = load_config()
+    cfg["niche_research"]["candidates"] = cfg["niche_research"]["candidates"][:2]
+    calls = {"n": 0}
+
+    def breadth(seed, lang, mods, pause=1.0):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise ValueError("bozuk yanıt")
+        return 5, ["a", "b"]
+    monkeypatch.setattr(niche_researcher, "demand_breadth", breadth)
+    monkeypatch.setattr(niche_researcher, "wiki_length", lambda t, l: 1000)
+    monkeypatch.setattr(niche_researcher, "wiki_pageviews", lambda t, l: 10)
+    monkeypatch.setattr(niche_researcher, "DATA", tmp_path)
+    monkeypatch.setattr(niche_researcher.time, "sleep", lambda s: None)
+    rows = niche_researcher.run(cfg)
+    assert len(rows) == 1 and (tmp_path / "niche_report.md").exists()

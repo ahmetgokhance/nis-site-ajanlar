@@ -17,7 +17,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 CONFIG_PATH = ROOT / "config" / "site.yaml"
-USER_AGENT = "Mozilla/5.0 (compatible; nis-site-ajanlar/0.1)"
+USER_AGENT = "nis-site-ajanlar/0.1 (https://github.com/ahmetgokhance/nis-site-ajanlar) python-requests"
 
 log = logging.getLogger("ajan")
 
@@ -38,19 +38,22 @@ def slugify(text: str) -> str:
     return text[:80]
 
 
-def http_get(url: str, params: dict | None = None, timeout: int = 20, retries: int = 2) -> requests.Response:
-    last = None
+def http_get(url: str, params: dict | None = None, timeout: int = 20, retries: int = 4) -> requests.Response:
+    """GET; 429/5xx ve ağ hatalarında Retry-After'a uyarak artan beklemeyle tekrar dener."""
+    last: object = None
     for attempt in range(retries + 1):
         try:
             r = requests.get(url, params=params, timeout=timeout, headers={"User-Agent": USER_AGENT})
-            if r.status_code == 429:
-                time.sleep(5 * (attempt + 1))
+            if r.status_code == 429 or r.status_code >= 500:
+                last = f"HTTP {r.status_code}"
+                retry_after = r.headers.get("Retry-After", "")
+                time.sleep(int(retry_after) if retry_after.isdigit() else 5 * 2 ** attempt)
                 continue
             r.raise_for_status()
             return r
         except requests.RequestException as e:  # ağ hatasında tekrar dene
             last = e
-            time.sleep(2 * (attempt + 1))
+            time.sleep(2 * 2 ** attempt)
     raise RuntimeError(f"GET başarısız: {url}: {last}")
 
 
