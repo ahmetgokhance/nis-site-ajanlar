@@ -127,8 +127,8 @@ def run(min_rpm_index: float = 0.15, per_lang: int = 400, months: int = 3, llm: 
             unique.append(r)
     out = DATA / "market"
     out.mkdir(parents=True, exist_ok=True)
-    (out / "discovered.yaml").write_text(yaml.safe_dump({"niches": unique[:60]}, allow_unicode=True, sort_keys=False),
+    (out / "discovered.yaml").write_text(yaml.safe_dump({"niches": unique[:30]}, allow_unicode=True, sort_keys=False),
                                          encoding="utf-8")
     activity.summary(keşfedilen=len(unique), ilk=", ".join(r["en"] for r in unique[:5]))
     log.info("keşfedilen aday: %d", len(unique))
-    return unique[:60]
+    return unique[:30]
