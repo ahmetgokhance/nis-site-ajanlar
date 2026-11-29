@@ -148,3 +148,34 @@ def test_workflows_are_valid_yaml():
     import yaml
     for f in pathlib.Path(".github/workflows").glob("*.yml"):
         assert "jobs" in yaml.safe_load(f.read_text(encoding="utf-8")), f
+
+
+def test_gemini_skips_404_models(monkeypatch):
+    import os
+    from agents import core
+
+    class R:
+        def __init__(self, code, data=None):
+            self.status_code, self._d = code, data or {}
+
+        def json(self):
+            return self._d
+
+        def raise_for_status(self):
+            if self.status_code >= 400:
+                raise RuntimeError(self.status_code)
+
+    calls = []
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+    monkeypatch.setattr(core.requests, "get", lambda *a, **k: R(200, {"models": [
+        {"name": "models/gemini-2.5-flash", "supportedGenerationMethods": ["generateContent"]},
+        {"name": "models/gemini-3.0-flash", "supportedGenerationMethods": ["generateContent"]}]}))
+
+    def post(url, **k):
+        calls.append(url)
+        return R(404) if "2.5" in url else R(200, {"candidates": [{"content": {"parts": [{"text": "ok"}]}}]})
+    monkeypatch.setattr(core.requests, "post", post)
+    llm = core.LLM(providers=[{"name": "gemini", "model": "gemini-2.5-flash", "env_key": "GEMINI_API_KEY"}], min_interval=0)
+    assert llm.complete("hola") == "ok"
+    assert llm.complete("hola") == "ok"
+    assert sum("2.5" in c for c in calls) == 1  # kapalı model bir daha denenmez

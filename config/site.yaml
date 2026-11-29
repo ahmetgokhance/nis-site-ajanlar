@@ -2,7 +2,7 @@ site:
   language: es
   source_language: en
   country: ''
-  niche: excel
+  niche: ''
   name: ''
   wordpress_url: ''
 limits:
@@ -58,17 +58,17 @@ niche_research:
     en: urban gardening
     wiki_es: Huerto urbano
     wiki_en: Urban agriculture
-  - es: acuario
-    en: aquarium
-    wiki_es: Acuario
-    wiki_en: Aquarium
-  - es: gatos
+  - es: acuario de peces
+    en: fishkeeping
+    wiki_es: Acuariofilia
+    wiki_en: Fishkeeping
+  - es: cuidado de gatos
     en: cat care
     wiki_es: Felis catus
     wiki_en: Cat
-  - es: perros adiestramiento
+  - es: adiestramiento de perros
     en: dog training
-    wiki_es: Adiestramiento canino
+    wiki_es: Adiestramiento de perros
     wiki_en: Dog training
   - es: café en casa
     en: home coffee brewing
@@ -128,7 +128,7 @@ niche_research:
     wiki_en: Piano
   - es: camping
     en: camping
-    wiki_es: Campismo
+    wiki_es: Acampada
     wiki_en: Camping
   - es: senderismo
     en: hiking
