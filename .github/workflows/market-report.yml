@@ -1,0 +1,51 @@
+name: Pazar raporunu birleştir (önceki çalışmanın sonuçlarından)
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id: {description: "Ölçüm çalışmasının numarası", required: true}
+  push:
+    paths: [.github/workflows/market-report.yml]
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: market-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  SOURCE_RUN: ${{ inputs.run_id || '46307393736' }}
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt
+      - name: Sonuçları indir
+        uses: actions/download-artifact@v4
+        with:
+          pattern: "{cache-*,discovered}"
+          path: data/market
+          merge-multiple: true
+          run-id: ${{ env.SOURCE_RUN }}
+          github-token: ${{ github.token }}
+      - name: Raporu birleştir
+        run: python run.py market-report
+      - name: Sonuçları kaydet
+        if: always()
+        run: |
+          git config user.name "nis-site-ajanlar"
+          git config user.email "actions@users.noreply.github.com"
+          git pull --rebase -X theirs || true
+          git add data
+          git diff --cached --quiet || git commit -m "Pazar raporu birleştirildi"
+          git pull --rebase -X theirs && git push
+      - name: Özet
+        if: always()
+        run: cat data/market/report.md >> "$GITHUB_STEP_SUMMARY" || true
