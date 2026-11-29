@@ -1,0 +1,62 @@
+{
+ "id": "20261129-183413-choose-niche",
+ "kind": "choose-niche",
+ "title": "Niş ve site adı seçimi",
+ "status": "success",
+ "started_at": "2026-11-29T18:34:13+00:00",
+ "finished_at": "2026-11-29T18:36:46+00:00",
+ "github_url": "https://github.com/ahmetgokhance/nis-site-ajanlar/actions/runs/46295180497",
+ "summary": {
+  "seçilen_niş": "excel",
+  "site_adı": "Celdalia"
+ },
+ "error": "",
+ "steps": [
+  {
+   "agent": "strategy",
+   "agent_name": "Strateji Direktörü",
+   "action": "Niş ve site adı seçildi",
+   "status": "success",
+   "started_at": "2026-11-29T18:36:46+00:00",
+   "finished_at": "2026-11-29T18:36:46+00:00",
+   "duration_s": 0.0,
+   "details": {
+    "niş": "excel",
+    "gerekçe": "Lidera las métricas con el score más alto (89.0), fuerte demanda (30k+ visualizaciones) y una brecha de contenido masiva (0.813). Es un nicho completamente no-YMYL con RPMs de AdSense B2B superiores al promedio. Permite superar fácilmente los 200 artículos mediante tutoriales de fórmulas, macros, atajos y soluciones de productividad, complementándose con afiliación de alto margen en cursos online, certificaciones, plantillas premium, software complementario y periféricos ergonómicos de oficina.",
+    "site_adı_önerileri": [
+     "Celdalia",
+     "Formulab",
+     "Tabulux",
+     "Planilio",
+     "Celdapro"
+    ]
+   }
+  }
+ ],
+ "events": [
+  {
+   "t": "2026-11-29T18:34:13+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "Çalışma başladı: Niş ve site adı seçimi"
+  },
+  {
+   "t": "2026-11-29T18:34:13+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "Gemini aday modeller: gemini-2.5-flash, gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-flash-latest"
+  },
+  {
+   "t": "2026-11-29T18:34:14+00:00",
+   "agent": "pipeline",
+   "level": "warning",
+   "msg": "Gemini gemini-2.5-flash kullanılamıyor (404), sıradaki deneniyor"
+  },
+  {
+   "t": "2026-11-29T18:36:46+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "Çalışma bitti"
+  }
+ ]
+}

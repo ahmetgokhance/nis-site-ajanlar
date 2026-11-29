@@ -2,8 +2,8 @@ site:
   language: es
   source_language: en
   country: ''
-  niche: ''
-  name: ''
+  niche: excel
+  name: Celdalia
   wordpress_url: ''
 limits:
   posts_per_day: 2
@@ -34,6 +34,25 @@ llm:
     model: gemini-2.5-flash
     env_key: GEMINI_API_KEY
     _resolved: gemini-2.5-flash
+    _candidates:
+    - gemini-3.8-flash
+    - gemini-3.7-flash
+    - gemini-3.6-flash
+    - gemini-3.5-flash
+    - gemini-flash-latest
+    - gemini-omni-1.1-flash
+    - gemini-omni-1.2-flash
+    - gemini-3.5-flash-lite
+    - gemini-3.1-flash-lite
+    - gemini-2.5-flash-lite
+    - gemini-flash-lite-latest
+    - gemini-3-flash-preview
+    - gemini-omni-flash-preview
+    - gemini-3.1-flash-lite-preview
+    - gemini-2.5-pro
+    - gemini-pro-latest
+    - gemini-3.1-pro-preview
+    - gemini-3.1-pro-preview-customtools
   - name: groq
     model: llama-3.3-70b-versatile
     env_key: GROQ_API_KEY

@@ -1,0 +1,45 @@
+[
+ {
+  "id": "20261129-183413-choose-niche",
+  "kind": "choose-niche",
+  "title": "Niş ve site adı seçimi",
+  "status": "success",
+  "started_at": "2026-11-29T18:34:13+00:00",
+  "finished_at": "2026-11-29T18:36:46+00:00",
+  "github_url": "https://github.com/ahmetgokhance/nis-site-ajanlar/actions/runs/46295180497",
+  "summary": {
+   "seçilen_niş": "excel",
+   "site_adı": "Celdalia"
+  },
+  "error": "",
+  "duration_s": 153,
+  "steps": 1,
+  "failed_steps": 0,
+  "messages": 0,
+  "agents": [
+   "strategy"
+  ]
+ },
+ {
+  "id": "20261129-182558-niche-research",
+  "kind": "niche-research",
+  "title": "Niş araştırması",
+  "status": "success",
+  "started_at": "2026-11-29T18:25:58+00:00",
+  "finished_at": "2026-11-29T18:34:13+00:00",
+  "github_url": "https://github.com/ahmetgokhance/nis-site-ajanlar/actions/runs/46295180497",
+  "summary": {
+   "incelenen_niş": 30,
+   "en_iyi": "excel",
+   "en_iyi_puan": 89.0
+  },
+  "error": "",
+  "duration_s": 495,
+  "steps": 30,
+  "failed_steps": 0,
+  "messages": 0,
+  "agents": [
+   "niche_researcher"
+  ]
+ }
+]
