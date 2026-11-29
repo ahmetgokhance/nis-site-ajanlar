@@ -40,9 +40,18 @@ def out_dir() -> Path:
     return d
 
 
-def load_market(path: Path = CONFIG) -> dict:
+def load_market(path: Path = CONFIG, include_discovered: bool = True) -> dict:
+    """Pazar ayarları. Konu Kaşifi'nin bulduğu adaylar (data/market/discovered.yaml) da eklenir."""
     with open(path, encoding="utf-8") as f:
-        return yaml.safe_load(f)
+        m = yaml.safe_load(f)
+    disc = DATA / "market" / "discovered.yaml"
+    if include_discovered and disc.exists():
+        known = {n["key"] for n in m["niches"]} | {n["wiki_en"].lower() for n in m["niches"]}
+        for n in (yaml.safe_load(disc.read_text(encoding="utf-8")) or {}).get("niches", []):
+            if n["key"] not in known and n["wiki_en"].lower() not in known:
+                m["niches"].append({k: n[k] for k in ("key", "en", "wiki_en", "monetization", "group")} | {"discovered": True})
+                known |= {n["key"], n["wiki_en"].lower()}
+    return m
 
 
 # ------------------------------------------------------------ Vikipedi
@@ -211,7 +220,10 @@ def run(m: dict | None = None, llm: LLM | None = None, langs: list[str] | None =
     # 2) Her dil için talep
     for lang in langs:
         L = m["languages"][lang]
-        seeds = cache.get(f"_seeds_{lang}") or translate_seeds(m["niches"], lang, L["name"], llm)
+        seeds = cache.get(f"_seeds_{lang}") or {}
+        missing = [n for n in m["niches"] if n["key"] not in seeds]
+        if missing:
+            seeds |= translate_seeds(missing, lang, L["name"], llm)
         cache[f"_seeds_{lang}"] = seeds
         for n in m["niches"]:
             key = f"{lang}|{n['key']}"

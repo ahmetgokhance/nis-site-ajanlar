@@ -19,6 +19,7 @@ AGENTS = {
     "strategy": "Strateji Direktörü",
     "niche_researcher": "Niş Araştırmacı",
     "market_researcher": "Pazar Araştırmacı",
+    "topic_scout": "Konu Kaşifi",
     "keyword_analyst": "Anahtar Kelime Analisti",
     "source_researcher": "Kaynak Araştırmacı",
     "writer": "Yazar",

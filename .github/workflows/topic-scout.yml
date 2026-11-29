@@ -1,0 +1,53 @@
+name: Konu keşfi + pazar araştırması (2. tur)
+
+on:
+  workflow_dispatch:
+  push:
+    paths: [agents/topic_scout.py]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-writes
+  cancel-in-progress: false
+
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Önceki sonuçları al
+        run: git pull --rebase || true
+      - name: Konu Kaşifi
+        run: python run.py topic-scout
+      - name: Ara kayıt
+        if: always()
+        run: |
+          git config user.name "nis-site-ajanlar"
+          git config user.email "actions@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "Konu keşfi sonuçları"
+          git pull --rebase && git push
+      - name: Pazar Araştırmacı (yeni adaylarla)
+        timeout-minutes: 300
+        run: python run.py market-research
+      - name: Sonuçları kaydet
+        if: always()
+        run: |
+          git add data
+          git diff --cached --quiet || git commit -m "Pazar araştırması 2. tur"
+          git pull --rebase && git push
+      - name: Özet
+        if: always()
+        run: |
+          cat data/market/report.md >> "$GITHUB_STEP_SUMMARY" || true

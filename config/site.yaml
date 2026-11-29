@@ -1,6 +1,7 @@
 site:
   language: es
   source_language: en
+  research_languages: [en, de, fr, es, ja, pt, it]
   country: ''
   niche: excel
   name: Celdalia

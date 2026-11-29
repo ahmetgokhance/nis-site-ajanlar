@@ -67,3 +67,30 @@ def test_estimate_and_cross_language():
     # 9000/90 gün = 3000/ay -> x5 x1% = 150 ; x20 x4% = 2400
     assert de["visits_12m"] == [150, 2400]
     assert de["ad_revenue_12m_usd"][1] == round(2400 * 1.5 * 9.5 / 1000)
+
+
+def test_months_back():
+    import datetime as dt
+    from agents import topic_scout as ts
+    assert ts.months_back(3, dt.date(2026, 2, 15)) == [(2026, 1), (2025, 12), (2025, 11)]
+
+
+def test_discovered_niches_merge(tmp_path, monkeypatch):
+    import yaml
+    (tmp_path / "market").mkdir()
+    (tmp_path / "market" / "discovered.yaml").write_text(yaml.safe_dump({"niches": [
+        {"key": "lego", "en": "lego", "wiki_en": "Lego", "monetization": 3, "group": "oyun", "found_in": {"de": 9}},
+        {"key": "excel2", "en": "excel", "wiki_en": "Microsoft Excel", "monetization": 3, "group": "x"}]}))
+    monkeypatch.setattr(mr, "DATA", tmp_path)
+    base = len(mr.load_market(include_discovered=False)["niches"])
+    m = mr.load_market()
+    assert len(m["niches"]) == base + 1 and m["niches"][-1]["key"] == "lego" and "found_in" not in m["niches"][-1]
+
+
+def test_classify_keeps_only_listed_titles():
+    from agents import topic_scout as ts
+
+    class Fake:
+        def complete_json(self, prompt, system=""):
+            return {"topics": [{"title": "Lego", "niche_en": "lego"}, {"title": "Uydurma", "niche_en": "x"}]}
+    assert [t["title"] for t in ts.classify(["Lego", "Olaf Scholz"], "Almanca", Fake())] == ["Lego"]
