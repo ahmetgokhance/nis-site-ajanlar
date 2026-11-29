@@ -141,3 +141,10 @@ def test_pick_gemini_model():
     assert pick_gemini_model(names, "gemini-2.5-flash") == "gemini-3.0-flash"
     assert pick_gemini_model(names + ["gemini-2.5-flash"], "gemini-2.5-flash") == "gemini-2.5-flash"
     assert pick_gemini_model(["gemini-3.1-flash-preview"], "x") == "gemini-3.1-flash-preview"
+
+
+def test_workflows_are_valid_yaml():
+    import pathlib
+    import yaml
+    for f in pathlib.Path(".github/workflows").glob("*.yml"):
+        assert "jobs" in yaml.safe_load(f.read_text(encoding="utf-8")), f

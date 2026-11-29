@@ -51,4 +51,5 @@ jobs:
           gh issue close ${{ github.event.issue.number }}
       - name: Hata bildir
         if: failure()
-        run: gh issue comment ${{ github.event.issue.number }} --body "Talimat uygulanamadı. Ayrıntı: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+        run: |
+          gh issue comment ${{ github.event.issue.number }} --body "Talimat uygulanamadı. Ayrıntı: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
