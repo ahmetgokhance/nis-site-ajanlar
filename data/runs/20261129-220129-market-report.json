@@ -1,0 +1,29 @@
+{
+ "id": "20261129-220129-market-report",
+ "kind": "market-report",
+ "title": "Pazar raporu (birleştirme)",
+ "status": "success",
+ "started_at": "2026-11-29T22:01:29+00:00",
+ "finished_at": "2026-11-29T22:01:29+00:00",
+ "github_url": "https://github.com/ahmetgokhance/nis-site-ajanlar/actions/runs/46314419959",
+ "summary": {
+  "ölçülen_çift": 660,
+  "en_iyi": "excel (nl)"
+ },
+ "error": "",
+ "steps": [],
+ "events": [
+  {
+   "t": "2026-11-29T22:01:29+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "Çalışma başladı: Pazar raporu (birleştirme)"
+  },
+  {
+   "t": "2026-11-29T22:01:29+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "Çalışma bitti"
+  }
+ ]
+}

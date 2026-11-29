@@ -1,0 +1,33 @@
+{
+ "id": "20261129-203323-topic-scout",
+ "kind": "topic-scout",
+ "title": "Yeni niş adayı keşfi",
+ "status": "running",
+ "started_at": "2026-11-29T20:33:23+00:00",
+ "finished_at": "",
+ "github_url": "https://github.com/ahmetgokhance/nis-site-ajanlar/actions/runs/46304941793",
+ "summary": {},
+ "error": "",
+ "steps": [
+  {
+   "agent": "topic_scout",
+   "agent_name": "Konu Kaşifi",
+   "action": "En çok okunan konular tarandı",
+   "status": "running",
+   "started_at": "2026-11-29T20:33:23+00:00",
+   "finished_at": "",
+   "duration_s": 0,
+   "details": {
+    "dil": "es"
+   }
+  }
+ ],
+ "events": [
+  {
+   "t": "2026-11-29T20:33:23+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "Çalışma başladı: Yeni niş adayı keşfi"
+  }
+ ]
+}

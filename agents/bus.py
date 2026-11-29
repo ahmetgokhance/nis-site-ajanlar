@@ -11,13 +11,16 @@ import json
 import os
 import uuid
 
-from . import core
+from . import activity, core
 
 AGENTS = {
     "owner": "Gökhan (sahip)",
     "router": "Talimat Yönlendirici",
     "strategy": "Strateji Direktörü",
     "niche_researcher": "Niş Araştırmacı",
+    "market_researcher": "Pazar Araştırmacı",
+    "topic_scout": "Konu Kaşifi",
+    "site_setup": "Site Kurulum ve Tasarım",
     "keyword_analyst": "Anahtar Kelime Analisti",
     "source_researcher": "Kaynak Araştırmacı",
     "writer": "Yazar",
@@ -43,7 +46,7 @@ def _load() -> list[dict]:
 def _save(msgs: list[dict]) -> None:
     p = _path()
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(msgs[-2000:], ensure_ascii=False, indent=1), encoding="utf-8")
+    p.write_text(json.dumps(activity.redact(msgs[-2000:]), ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 def send(from_agent: str, to: str, body: str, reply_to: str | None = None, status: str = "open") -> dict:

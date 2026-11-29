@@ -17,6 +17,7 @@ from __future__ import annotations
 import contextlib
 import datetime as dt
 import json
+import re
 import logging
 import os
 import time
@@ -31,6 +32,9 @@ MAX_EVENTS = 800        # tek çalışmada tutulan olay sayısı
 AGENTS = {
     "strategy": "Strateji Direktörü",
     "niche_researcher": "Niş Araştırmacı",
+    "market_researcher": "Pazar Araştırmacı",
+    "topic_scout": "Konu Kaşifi",
+    "site_setup": "Site Kurulum ve Tasarım",
     "keyword_analyst": "Anahtar Kelime Analisti",
     "source_researcher": "Kaynak Araştırmacı",
     "writer": "Yazar",
@@ -47,6 +51,27 @@ AGENTS = {
     "analytics": "Analitik ve Gelir",
     "distributor": "Sosyal Medya / Dağıtım",
 }
+
+
+_KEY_PARAM = re.compile(r"((?:api_?)?key|token|password|secret)=[^&\s'\"]+", re.I)
+
+
+def _secrets() -> list[str]:
+    return [v for k, v in os.environ.items()
+            if v and len(v) >= 8 and re.search(r"(KEY|TOKEN|SECRET|PASSWORD)$", k)]
+
+
+def redact(obj: Any) -> Any:
+    """Kayda girmeden önce API anahtarlarını ve parolaları siler (kayıtlar herkese açık)."""
+    if isinstance(obj, str):
+        for sec in _secrets():
+            obj = obj.replace(sec, "***")
+        return _KEY_PARAM.sub(lambda m: m.group(1) + "=***", obj)
+    if isinstance(obj, dict):
+        return {k: redact(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [redact(v) for v in obj]
+    return obj
 
 
 def now() -> str:
@@ -86,7 +111,7 @@ class Run:
             d = runs_dir()
             d.mkdir(parents=True, exist_ok=True)
             (d / f"{self.data['id']}.json").write_text(
-                json.dumps(self.data, ensure_ascii=False, indent=1), encoding="utf-8")
+                json.dumps(redact(self.data), ensure_ascii=False, indent=1), encoding="utf-8")
             self._update_index(d)
         except OSError as e:  # kayıt hatası hattı durdurmaz
             logging.getLogger("ajan").debug("faaliyet kaydı yazılamadı: %s", e)
@@ -110,7 +135,7 @@ class Run:
         for old in index[MAX_RUNS:]:
             with contextlib.suppress(OSError):
                 (d / f"{old['id']}.json").unlink()
-        path.write_text(json.dumps(index[:MAX_RUNS], ensure_ascii=False, indent=1), encoding="utf-8")
+        path.write_text(json.dumps(redact(index[:MAX_RUNS]), ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 _current: Run | None = None

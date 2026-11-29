@@ -102,7 +102,8 @@ class LLM:
         bırakıp kapatabildiği için 404 alan model atlanır, sıradaki denenir."""
         if p.get("_candidates") is None:
             r = requests.get("https://generativelanguage.googleapis.com/v1beta/models",
-                             params={"key": os.environ[p["env_key"]], "pageSize": 1000}, timeout=30)
+                             params={"pageSize": 1000}, headers={"x-goog-api-key": os.environ[p["env_key"]]},
+                             timeout=30)
             r.raise_for_status()
             names = [m["name"].removeprefix("models/") for m in r.json().get("models", [])
                      if "generateContent" in m.get("supportedGenerationMethods", [])]
@@ -122,19 +123,26 @@ class LLM:
         cands = self._gemini_candidates(p)
         if not cands:
             raise LLMUnavailable("Gemini'de uygun model yok")
-        for model in list(cands):
+        busy = []
+        for model in list(cands)[:8]:
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-            r = requests.post(url, params={"key": os.environ[p["env_key"]]}, json=body, timeout=180)
+            # Anahtar adres yerine başlıkta: hata mesajlarına ve kayıtlara sızmaz
+            r = requests.post(url, headers={"x-goog-api-key": os.environ[p["env_key"]]}, json=body, timeout=180)
             if r.status_code in (403, 404):  # bu model bu anahtar için kapalı: listeden çıkar
                 log.warning("Gemini %s kullanılamıyor (%s), sıradaki deneniyor", model, r.status_code)
                 cands.remove(model)
+                continue
+            if r.status_code in (429, 500, 502, 503, 504):  # geçici yoğunluk: sıradaki modeli dene
+                log.warning("Gemini %s meşgul (%s), sıradaki deneniyor", model, r.status_code)
+                busy.append(model)
+                time.sleep(2)
                 continue
             r.raise_for_status()
             if cands[0] != model:
                 cands.remove(model)
                 cands.insert(0, model)
             return r.json()["candidates"][0]["content"]["parts"][0]["text"]
-        raise LLMUnavailable("Hiçbir Gemini modeli bu anahtarla çalışmadı")
+        raise LLMUnavailable("Gemini modelleri meşgul: " + ", ".join(busy) if busy else "Hiçbir Gemini modeli bu anahtarla çalışmadı")
 
     def _openai_compatible(self, base, p, prompt, system, json_mode, temperature):
         msgs = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": prompt}]

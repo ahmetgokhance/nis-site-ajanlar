@@ -63,3 +63,10 @@ def test_agent_messages_recorded(tmp_path, monkeypatch):
     assert any(e["agent"] == "editor" and "Yazar" in e["msg"] for e in r.data["events"])
     index = json.loads((tmp_path / "runs" / "index.json").read_text(encoding="utf-8"))
     assert index[0]["messages"] == 1
+
+
+def test_redact_hides_keys(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "AIzaSyFAKEFAKEFAKE123")
+    msg = "503 for url: https://x/models/m:generateContent?key=AIzaSyFAKEFAKEFAKE123&alt=1 token=abc"
+    out = activity.redact({"a": [msg]})["a"][0]
+    assert "AIzaSy" not in out and "abc" not in out and "key=***" in out

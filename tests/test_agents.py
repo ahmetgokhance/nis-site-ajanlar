@@ -93,8 +93,11 @@ def test_internal_links(tmp_path):
 def test_ads_inserted_only_with_client():
     html = "<p>a</p><h2>Uno</h2><p>b</p><h2>Dos</h2><p>c</p><h2>Preguntas frecuentes</h2><p>d</p>"
     assert ad_placement.insert_ads(html, client="", slot="") == html
-    out = ad_placement.insert_ads(html, client="ca-pub-123", slot="456")
+    out = ad_placement.insert_ads(html, client="ca-pub-123", slot="456", min_words=0)
     assert out.count('data-ad-slot="456"') == 2
+    assert ad_placement.insert_ads(html, client="ca-pub-123", slot="456") == html  # 500 kelimeden kısa
+    long = html.replace("<p>b</p>", "<p>" + "palabra " * 600 + "</p>")
+    assert ad_placement.insert_ads(long, client="ca-pub-123", slot="456").count('data-ad-slot="456"') == 1
     assert out.index("adsbygoogle") < out.index("<h2>Dos</h2>")
     assert ad_placement.ads_txt_line("ca-pub-123") == "google.com, pub-123, DIRECT, f08c47fec0942fa0"
 

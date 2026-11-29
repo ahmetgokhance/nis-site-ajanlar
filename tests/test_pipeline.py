@@ -67,3 +67,11 @@ def test_daily_pipeline_records_agent_steps(tmp_path, monkeypatch):
     assert r.data["steps"][4]["details"]["puan"] == 8.5
     assert r.data["steps"][-1]["status"] == "skipped"
     assert r.data["summary"]["üretilen"] == 1
+
+
+def test_queries_for_multilang():
+    class Fake:
+        def complete_json(self, prompt, system=""):
+            return {"en": "excel pivot table", "de": "excel pivot tabelle", "ja": ""}
+    q = source_researcher.queries_for("tabla dinámica excel", ["en", "de", "ja", "es"], "es", Fake())
+    assert q == {"es": "tabla dinámica excel", "en": "excel pivot table", "de": "excel pivot tabelle"}

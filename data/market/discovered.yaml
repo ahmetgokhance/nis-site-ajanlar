@@ -1,0 +1,196 @@
+niches:
+- key: youtube_content_creation
+  en: youtube content creation
+  wiki_en: YouTube
+  monetization: 3
+  group: software
+  found_in:
+    fr: 495637
+    nl: 51029
+    ja: 237508
+- key: chatgpt_tutorials
+  en: chatgpt tutorials
+  wiki_en: ChatGPT
+  monetization: 3
+  group: software
+  found_in:
+    fr: 457937
+    nl: 56433
+- key: instagram_tutorials
+  en: instagram tutorials
+  wiki_en: Instagram
+  monetization: 2
+  group: Software
+  found_in:
+    es: 136373
+    ja: 267892
+- key: php_programming
+  en: php programming
+  wiki_en: PHP
+  monetization: 3
+  group: Technology
+  found_in:
+    nl: 23145
+    ja: 337022
+- key: facebook_page_management
+  en: facebook page management
+  wiki_en: Facebook
+  monetization: 3
+  group: software
+  found_in:
+    fr: 232392
+    nl: 33784
+- key: web_browser_privacy
+  en: web browser privacy
+  wiki_en: HTTP cookie
+  monetization: 2
+  group: technology
+  found_in:
+    fr: 2381884
+- key: crafts_and_plushies
+  en: crafts and plushies
+  wiki_en: Chiikawa
+  monetization: 3
+  group: Hobbies
+  found_in:
+    ja: 770668
+- key: manga_and_drawing
+  en: manga and drawing
+  wiki_en: The Apothecary Diaries
+  monetization: 2
+  group: Hobbies
+  found_in:
+    ja: 455895
+- key: manga_and_reading
+  en: manga and reading
+  wiki_en: Smoking Behind the Supermarket with You
+  monetization: 2
+  group: Hobbies
+  found_in:
+    ja: 453150
+- key: light_novels_and_writing
+  en: light novels and writing
+  wiki_en: Mushoku Tensei
+  monetization: 2
+  group: Hobbies
+  found_in:
+    ja: 380724
+- key: 5g_mobile_technology
+  en: 5g mobile technology
+  wiki_en: 5G
+  monetization: 2
+  group: technology
+  found_in:
+    fr: 328671
+- key: research_and_writing_skills
+  en: research and writing skills
+  wiki_en: Wikipedia
+  monetization: 1
+  group: Learning
+  found_in:
+    ja: 217244
+- key: butterfly_gardening
+  en: butterfly gardening
+  wiki_en: Hummingbird hawk-moth
+  monetization: 2
+  group: garden
+  found_in:
+    de: 184478
+- key: stargazing
+  en: stargazing
+  wiki_en: Perseids
+  monetization: 2
+  group: outdoor
+  found_in:
+    de: 170803
+- key: terrarium_pets
+  en: terrarium pets
+  wiki_en: European mantis
+  monetization: 2
+  group: pets
+  found_in:
+    de: 168727
+- key: knowledge_management
+  en: knowledge management
+  wiki_en: Wiki
+  monetization: 3
+  group: technology
+  found_in:
+    de: 164820
+- key: google_tools_tutorial
+  en: google tools tutorial
+  wiki_en: Google
+  monetization: 2
+  group: technology
+  found_in:
+    fr: 158844
+- key: whatsapp_tips_and_guides
+  en: whatsapp tips and guides
+  wiki_en: WhatsApp
+  monetization: 2
+  group: technology
+  found_in:
+    fr: 145754
+- key: gta_v_gameplay_guides
+  en: gta v gameplay guides
+  wiki_en: Grand Theft Auto V
+  monetization: 2
+  group: games
+  found_in:
+    fr: 142581
+- key: minecraft_guides
+  en: minecraft guides
+  wiki_en: Minecraft
+  monetization: 2
+  group: Gaming
+  found_in:
+    es: 127478
+- key: spanish_language_learning
+  en: spanish language learning
+  wiki_en: Spanish language
+  monetization: 3
+  group: Languages
+  found_in:
+    es: 119763
+- key: astronomy
+  en: astronomy
+  wiki_en: Solar eclipse
+  monetization: 2
+  group: hobbies
+  found_in:
+    it: 111437
+- key: halloween_crafts_and_decor
+  en: halloween crafts and decor
+  wiki_en: Halloween
+  monetization: 2
+  group: crafts
+  found_in:
+    nl: 34723
+- key: pest_control_hornet_management
+  en: pest control hornet management
+  wiki_en: European hornet
+  monetization: 2
+  group: garden
+  found_in:
+    nl: 33226
+- key: home_spider_control
+  en: home spider control
+  wiki_en: Zoropsis spinimana
+  monetization: 2
+  group: home
+  found_in:
+    nl: 32590
+- key: home_brewing_kombucha
+  en: home brewing kombucha
+  wiki_en: Kombucha
+  monetization: 2
+  group: cooking
+  found_in:
+    nl: 25729
+- key: wedding_planning
+  en: wedding planning
+  wiki_en: Wedding anniversary
+  monetization: 3
+  group: lifestyle
+  found_in:
+    nl: 24622

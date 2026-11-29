@@ -24,9 +24,15 @@ class WordPress:
         r.raise_for_status()
         return r.json()
 
-    def upload_image(self, data: bytes, filename: str, alt: str) -> dict:
+    def raw(self, method, url, **kw):
+        """WordPress'in başka bir REST adresine (eklenti uçları, global stiller) istek."""
+        r = requests.request(method, url, auth=self.auth, timeout=120, **kw)
+        r.raise_for_status()
+        return r.json()
+
+    def upload_image(self, data: bytes, filename: str, alt: str, content_type: str = "image/jpeg") -> dict:
         media = self._req("POST", "media", data=data, headers={
-            "Content-Disposition": f'attachment; filename="{filename}"', "Content-Type": "image/jpeg"})
+            "Content-Disposition": f'attachment; filename="{filename}"', "Content-Type": content_type})
         self._req("POST", f"media/{media['id']}", json={"alt_text": alt})
         return media
 
