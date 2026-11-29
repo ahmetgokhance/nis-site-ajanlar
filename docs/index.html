@@ -514,6 +514,13 @@ function allMessages() {
   Object.values(state.runs).forEach(r => (r.messages || []).forEach(m => add(normMsg(m, r.id))));
   return out.sort((a, b) => String(b.t).localeCompare(String(a.t)));
 }
+// run_id ya panelin çalışma kimliğidir ya da GitHub Actions çalışma numarası
+function runLink(id) {
+  if (!id) return "";
+  if (state.index.some(r => r.id === id)) return ` · <a href="#" data-run="${esc(id)}">çalışmayı aç</a>`;
+  if (/^\d+$/.test(String(id))) return ` · <a href="https://github.com/${REPO.owner}/${REPO.repo}/actions/runs/${esc(id)}" target="_blank" rel="noopener">GitHub kaydı</a>`;
+  return "";
+}
 function renderChat() {
   const f = $("#f-chat").value;
   const msgs = allMessages().filter(m => !f || m.from === f || m.to === f).slice(0, 200);
@@ -521,7 +528,7 @@ function renderChat() {
   $("#chat").innerHTML = msgs.length ? msgs.map(m => `<div class="msg ${m.from === "owner" ? "owner" : ""}">
       <div class="hd"><b>${name(m.from)}</b> → <b>${name(m.to)}</b> · ${fmtTime(m.t)}${m.subject ? " · " + esc(m.subject) : ""}
         ${m.status ? " " + badge(m.status === "done" ? "success" : "running", {success: "tamamlandı", running: "açık"}) : ""}
-        ${m.run ? ` · <a href="#" data-run="${esc(m.run)}">çalışmayı aç</a>` : ""}</div>
+        ${runLink(m.run)}</div>
       <div class="bd">${esc(m.body)}</div></div>`).join("")
     : `<div class="empty">Henüz ajanlar arası mesaj yok. Ajanlar birbirine iş devrettiğinde ya da siz talimat verdiğinizde burada görünür.</div>`;
 }
