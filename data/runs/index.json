@@ -1,5 +1,43 @@
 [
  {
+  "id": "20261130-073715-choose-niche",
+  "kind": "choose-niche",
+  "title": "Niş ve site adı seçimi",
+  "status": "success",
+  "started_at": "2026-11-30T07:37:15+00:00",
+  "finished_at": "2026-11-30T07:37:15+00:00",
+  "github_url": "https://github.com/ahmetgokhance/nis-site-ajanlar/actions/runs/46374080701",
+  "summary": {},
+  "error": "",
+  "duration_s": 0,
+  "steps": 0,
+  "failed_steps": 0,
+  "messages": 0,
+  "agents": []
+ },
+ {
+  "id": "20261130-072923-niche-research",
+  "kind": "niche-research",
+  "title": "Niş araştırması",
+  "status": "success",
+  "started_at": "2026-11-30T07:29:23+00:00",
+  "finished_at": "2026-11-30T07:37:15+00:00",
+  "github_url": "https://github.com/ahmetgokhance/nis-site-ajanlar/actions/runs/46374080701",
+  "summary": {
+   "incelenen_niş": 30,
+   "en_iyi": "excel",
+   "en_iyi_puan": 89.0
+  },
+  "error": "",
+  "duration_s": 472,
+  "steps": 30,
+  "failed_steps": 0,
+  "messages": 0,
+  "agents": [
+   "niche_researcher"
+  ]
+ },
+ {
   "id": "20261129-184606-choose-niche",
   "kind": "choose-niche",
   "title": "Niş ve site adı seçimi",
