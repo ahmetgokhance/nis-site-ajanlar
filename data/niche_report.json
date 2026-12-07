@@ -3,7 +3,7 @@
   "niche": "excel",
   "en": "excel tutorials",
   "breadth": 115,
-  "pageviews_90d": 30370,
+  "pageviews_90d": 29392,
   "wiki_len_target": 19998,
   "wiki_len_source": 107114,
   "gap": 0.813,
@@ -29,8 +29,8 @@
  {
   "niche": "ajedrez",
   "en": "chess",
-  "breadth": 109,
-  "pageviews_90d": 47927,
+  "breadth": 108,
+  "pageviews_90d": 48088,
   "wiki_len_target": 76073,
   "wiki_len_source": 178055,
   "gap": 0.573,
@@ -51,15 +51,15 @@
    "ajedrez cuando es jaque mate",
    "ajedrez cuando es tablas"
   ],
-  "score": 80.5
+  "score": 80.2
  },
  {
   "niche": "costura",
   "en": "sewing",
   "breadth": 107,
-  "pageviews_90d": 1278,
+  "pageviews_90d": 1270,
   "wiki_len_target": 5481,
-  "wiki_len_source": 31645,
+  "wiki_len_source": 31649,
   "gap": 0.827,
   "sample_queries": [
    "alta costura qué es",
@@ -84,15 +84,14 @@
   "niche": "camping",
   "en": "camping",
   "breadth": 111,
-  "pageviews_90d": 1068,
+  "pageviews_90d": 1050,
   "wiki_len_target": 7842,
-  "wiki_len_source": 30442,
-  "gap": 0.742,
+  "wiki_len_source": 30324,
+  "gap": 0.741,
   "sample_queries": [
    "camping",
    "camping and campsite",
    "camping cabopino cómo llegar",
-   "camping california",
    "camping cerca de mi",
    "camping chairs",
    "camping como armar",
@@ -103,7 +102,8 @@
    "camping cómo se llama",
    "camping mejor valorados",
    "camping mejor valorados andalucia",
-   "camping mejor valorados cataluña"
+   "camping mejor valorados cataluña",
+   "camping mejor valorados comunidad valenciana"
   ],
   "score": 75.4
  },
@@ -111,9 +111,9 @@
   "niche": "linux",
   "en": "linux tutorials",
   "breadth": 111,
-  "pageviews_90d": 19512,
+  "pageviews_90d": 19161,
   "wiki_len_target": 66535,
-  "wiki_len_source": 126033,
+  "wiki_len_source": 126029,
   "gap": 0.472,
   "sample_queries": [
    "como linux funciona",
@@ -138,7 +138,7 @@
   "niche": "pesca",
   "en": "fishing",
   "breadth": 117,
-  "pageviews_90d": 4196,
+  "pageviews_90d": 4187,
   "wiki_len_target": 31527,
   "wiki_len_source": 64076,
   "gap": 0.508,
@@ -156,8 +156,8 @@
    "cuando pescas un resfriado bebo mucho te caliente en ingles",
    "cómo pesca",
    "cómo pescar",
-   "cómo pescar bagre",
-   "cómo pescar carpas"
+   "cómo pescar en gta 6",
+   "cómo pescar en gta vi"
   ],
   "score": 72.9
  },
@@ -167,7 +167,7 @@
   "breadth": 88,
   "pageviews_90d": 4293,
   "wiki_len_target": 66387,
-  "wiki_len_source": 186126,
+  "wiki_len_source": 186145,
   "gap": 0.643,
   "sample_queries": [
    "archivos para impresion 3d",
@@ -189,12 +189,66 @@
   "score": 70.2
  },
  {
+  "niche": "carpintería",
+  "en": "woodworking",
+  "breadth": 73,
+  "pageviews_90d": 3596,
+  "wiki_len_target": 9700,
+  "wiki_len_source": 40701,
+  "gap": 0.762,
+  "sample_queries": [
+   "carpinteria cdmx mejor valorados",
+   "carpinteria como aprender",
+   "carpinteria como empezar",
+   "carpinteria como es",
+   "carpinteria como hacer muebles de madera",
+   "carpinteria como hacer una mesa",
+   "carpinteria como hobby",
+   "carpinteria como llegar",
+   "carpinteria como negocio",
+   "carpinteria mejor valorados",
+   "carpinteria mejorada del campo",
+   "carpinteria metalica mejor valorados",
+   "carpinteria que hacen",
+   "carpinteria que se mide",
+   "carpinteria que se necesita"
+  ],
+  "score": 70.0
+ },
+ {
+  "niche": "guitarra",
+  "en": "learn guitar",
+  "breadth": 115,
+  "pageviews_90d": 19493,
+  "wiki_len_target": 65025,
+  "wiki_len_source": 92066,
+  "gap": 0.294,
+  "sample_queries": [
+   "como guitarra",
+   "cuando guitarra",
+   "cuando guitarra llora",
+   "cuando mi guitarra llora",
+   "cómo guitarra en serenata joan sebastian",
+   "guitarra",
+   "guitarra acustica",
+   "guitarra como afinar",
+   "guitarra como aprender a tocar",
+   "guitarra como dibujar",
+   "guitarra como funciona",
+   "guitarra como se escribe",
+   "guitarra como se toca",
+   "guitarra como suena",
+   "guitarra como tocar"
+  ],
+  "score": 69.6
+ },
+ {
   "niche": "plantas de interior",
   "en": "houseplants",
-  "breadth": 93,
-  "pageviews_90d": 973,
+  "breadth": 92,
+  "pageviews_90d": 939,
   "wiki_len_target": 12220,
-  "wiki_len_source": 43840,
+  "wiki_len_source": 43813,
   "gap": 0.721,
   "sample_queries": [
    "20 plantas de interior mejores que los ambientadores",
@@ -213,70 +267,16 @@
    "cuando abonar plantas de interior",
    "cuando es mejor regar las plantas de interior"
   ],
-  "score": 69.8
- },
- {
-  "niche": "carpintería",
-  "en": "woodworking",
-  "breadth": 73,
-  "pageviews_90d": 3581,
-  "wiki_len_target": 9700,
-  "wiki_len_source": 39366,
-  "gap": 0.754,
-  "sample_queries": [
-   "carpinteria cdmx mejor valorados",
-   "carpinteria como aprender",
-   "carpinteria como empezar",
-   "carpinteria como es",
-   "carpinteria como hacer muebles de madera",
-   "carpinteria como hacer una mesa",
-   "carpinteria como hobby",
-   "carpinteria como llegar",
-   "carpinteria como negocio",
-   "carpinteria mejor valorados",
-   "carpinteria mejorada del campo",
-   "carpinteria metalica mejor valorados",
-   "carpinteria que hacen",
-   "carpinteria que se mide",
-   "carpinteria que se necesita"
-  ],
-  "score": 69.7
- },
- {
-  "niche": "guitarra",
-  "en": "learn guitar",
-  "breadth": 115,
-  "pageviews_90d": 19978,
-  "wiki_len_target": 65025,
-  "wiki_len_source": 92302,
-  "gap": 0.296,
-  "sample_queries": [
-   "como guitarra",
-   "cuando guitarra",
-   "cuando guitarra llora",
-   "cuando mi guitarra llora",
-   "cómo guitarra en serenata joan sebastian",
-   "guitarra",
-   "guitarra acustica",
-   "guitarra como afinar",
-   "guitarra como aprender a tocar",
-   "guitarra como dibujar",
-   "guitarra como funciona",
-   "guitarra como se escribe",
-   "guitarra como se toca",
-   "guitarra como suena",
-   "guitarra como tocar"
-  ],
-  "score": 69.7
+  "score": 69.4
  },
  {
   "niche": "ganchillo",
   "en": "crochet",
-  "breadth": 61,
-  "pageviews_90d": 2151,
+  "breadth": 62,
+  "pageviews_90d": 2077,
   "wiki_len_target": 10948,
-  "wiki_len_source": 63645,
-  "gap": 0.828,
+  "wiki_len_source": 63932,
+  "gap": 0.829,
   "sample_queries": [
    "chaleco ganchillo sin costuras",
    "como coser ganchillo",
@@ -288,19 +288,19 @@
    "como unir ganchillo",
    "empezar ganchillo sin cadeneta",
    "ganchillo",
+   "ganchillo artistico revista",
    "ganchillo como cambiar de color",
    "ganchillo como empezar",
    "ganchillo como empezar cadeneta",
-   "ganchillo como se hace",
-   "ganchillo corazón fácil"
+   "ganchillo como se hace"
   ],
-  "score": 67.6
+  "score": 67.8
  },
  {
   "niche": "senderismo",
   "en": "hiking",
-  "breadth": 83,
-  "pageviews_90d": 4267,
+  "breadth": 84,
+  "pageviews_90d": 4253,
   "wiki_len_target": 23578,
   "wiki_len_source": 56235,
   "gap": 0.581,
@@ -321,13 +321,13 @@
    "mejor senderismo españa",
    "mejor senderismo gran canaria"
   ],
-  "score": 66.7
+  "score": 67.0
  },
  {
   "niche": "bonsái",
   "en": "bonsai",
   "breadth": 79,
-  "pageviews_90d": 8301,
+  "pageviews_90d": 8388,
   "wiki_len_target": 29679,
   "wiki_len_source": 60334,
   "gap": 0.508,
@@ -348,13 +348,13 @@
    "bonsai que representa",
    "bonsai que significado tiene"
   ],
-  "score": 65.1
+  "score": 65.2
  },
  {
   "niche": "piano",
   "en": "learn piano",
-  "breadth": 114,
-  "pageviews_90d": 16886,
+  "breadth": 116,
+  "pageviews_90d": 16866,
   "wiki_len_target": 85789,
   "wiki_len_source": 96473,
   "gap": 0.111,
@@ -375,43 +375,16 @@
    "mejor piano digital para principiantes",
    "mejor piano digital profesional"
   ],
-  "score": 62.4
- },
- {
-  "niche": "fotografía",
-  "en": "photography tips",
-  "breadth": 102,
-  "pageviews_90d": 13934,
-  "wiki_len_target": 77147,
-  "wiki_len_source": 91353,
-  "gap": 0.156,
-  "sample_queries": [
-   "como fotografíar el eclipse",
-   "como fotografíar la luna con movil",
-   "como se escribe fotografía",
-   "cuando fotografia",
-   "cuando la fotografía es un arte",
-   "cuando la fotografía se convierte en arte",
-   "cuando sonríes fotografía",
-   "cuando sonríes fotografía fotos",
-   "cuando surgió la fotografía",
-   "cuándo una fotografía pasa a ser de dominio público",
-   "cómo fotografíar el eclipse con el móvil",
-   "cómo fotografíar la luna",
-   "fotografia como arte",
-   "fotografia como terapia",
-   "fotografia mejorar"
-  ],
-  "score": 60.3
+  "score": 63.0
  },
  {
   "niche": "raspberry pi",
   "en": "raspberry pi projects",
   "breadth": 55,
-  "pageviews_90d": 9915,
+  "pageviews_90d": 9725,
   "wiki_len_target": 92511,
-  "wiki_len_source": 195184,
-  "gap": 0.526,
+  "wiki_len_source": 195662,
+  "gap": 0.527,
   "sample_queries": [
    "android para raspberry pi 3",
    "android para raspberry pi 4",
@@ -424,21 +397,48 @@
    "cuando sale raspberry pi 6",
    "cuando salio raspberry pi 4",
    "cuando salio raspberry pi 5",
-   "cuando se creo raspberry pi",
    "cyberdeck sin raspberry pi",
    "esp32 vs raspberry pi",
-   "jetson nano vs raspberry pi 5"
+   "jetson nano vs raspberry pi 5",
+   "mejor carcasa raspberry pi 5"
   ],
   "score": 60.1
+ },
+ {
+  "niche": "fotografía",
+  "en": "photography tips",
+  "breadth": 101,
+  "pageviews_90d": 13667,
+  "wiki_len_target": 77147,
+  "wiki_len_source": 91359,
+  "gap": 0.156,
+  "sample_queries": [
+   "como fotografíar el eclipse",
+   "como fotografíar la luna con movil",
+   "como se escribe fotografía",
+   "cuando fotografia",
+   "cuando la fotografía es un arte",
+   "cuando la fotografía se convierte en arte",
+   "cuando sonríes fotografía",
+   "cuando sonríes fotografía fotos",
+   "cuando surgió la fotografía",
+   "cuándo una fotografía pasa a ser de dominio público",
+   "cómo fotografíar la luna",
+   "fotografia como arte",
+   "fotografia como terapia",
+   "fotografia mejorar",
+   "fotografia que gano el premio pulitzer"
+  ],
+  "score": 60.0
  },
  {
   "niche": "cuidado de gatos",
   "en": "cat care",
   "breadth": 23,
-  "pageviews_90d": 110873,
-  "wiki_len_target": 106425,
-  "wiki_len_source": 171522,
-  "gap": 0.38,
+  "pageviews_90d": 109401,
+  "wiki_len_target": 106427,
+  "wiki_len_source": 171322,
+  "gap": 0.379,
   "sample_queries": [
    "app para cuidado de gatos",
    "como es el.cuidado de los gatos",
@@ -446,11 +446,11 @@
    "cuidado de gatos",
    "cuidado de gatos a domicilio",
    "cuidado de gatos a domicilio bogota",
+   "cuidado de gatos a domicilio precio",
    "cuidado de gatos bebes",
+   "cuidado de gatos blancos",
    "cuidado de gatos cerca de mi",
-   "cuidado de gatos en casa",
-   "cuidado de gatos en grecia",
-   "cuidado de gatos esterilizados",
+   "cuidado de gatos persas",
    "cuidado de gatos recien nacidos",
    "cuidado de gatos recien nacidos sin madre",
    "cuidado de gatos roblox",
@@ -462,15 +462,15 @@
   "niche": "acuario de peces",
   "en": "fishkeeping",
   "breadth": 30,
-  "pageviews_90d": 775,
+  "pageviews_90d": 728,
   "wiki_len_target": 14011,
   "wiki_len_source": 54556,
   "gap": 0.743,
   "sample_queries": [
    "acuario de peces",
-   "acuario de peces angel",
    "acuario de peces cerca de mi",
-   "acuario de peces ciclidos africanos",
+   "acuario de peces cerca de mi ubicación",
+   "acuario de peces dibujo",
    "acuario de peces disco",
    "acuario de peces en lima",
    "acuario de peces goldfish",
@@ -483,15 +483,15 @@
    "acuario para peces de agua salada",
    "acuario para peces de colores"
   ],
-  "score": 53.6
+  "score": 53.4
  },
  {
   "niche": "pan casero",
   "en": "bread baking",
   "breadth": 88,
-  "pageviews_90d": 12350,
+  "pageviews_90d": 12128,
   "wiki_len_target": 141932,
-  "wiki_len_source": 60521,
+  "wiki_len_source": 60242,
   "gap": 0.0,
   "sample_queries": [
    "budín de pan casero cómo se hace",
@@ -516,9 +516,9 @@
   "niche": "aves de jardín",
   "en": "birdwatching",
   "breadth": 12,
-  "pageviews_90d": 657,
+  "pageviews_90d": 661,
   "wiki_len_target": 11600,
-  "wiki_len_source": 60393,
+  "wiki_len_source": 60389,
   "gap": 0.808,
   "sample_queries": [
    "aves de cemento para jardín",
@@ -540,8 +540,8 @@
   "niche": "café en casa",
   "en": "home coffee brewing",
   "breadth": 68,
-  "pageviews_90d": 52445,
-  "wiki_len_target": 164806,
+  "pageviews_90d": 48700,
+  "wiki_len_target": 164833,
   "wiki_len_source": 52414,
   "gap": 0.0,
   "sample_queries": [
@@ -561,13 +561,13 @@
    "café en casa desde la semilla",
    "como cosechar café en casa"
   ],
-  "score": 50.1
+  "score": 49.9
  },
  {
   "niche": "limpieza del hogar",
   "en": "home cleaning",
   "breadth": 48,
-  "pageviews_90d": 1840,
+  "pageviews_90d": 1827,
   "wiki_len_target": 4820,
   "wiki_len_source": 8197,
   "gap": 0.412,
@@ -594,9 +594,9 @@
   "niche": "huerto urbano",
   "en": "urban gardening",
   "breadth": 64,
-  "pageviews_90d": 32,
+  "pageviews_90d": 38,
   "wiki_len_target": 40546,
-  "wiki_len_source": 101995,
+  "wiki_len_source": 101943,
   "gap": 0.602,
   "sample_queries": [
    "cajones para huerto urbano",
@@ -615,13 +615,13 @@
    "cuando regar huerto urbano",
    "huerto urbano"
   ],
-  "score": 47.9
+  "score": 48.4
  },
  {
   "niche": "astronomía aficionada",
   "en": "amateur astronomy",
   "breadth": 1,
-  "pageviews_90d": 204,
+  "pageviews_90d": 203,
   "wiki_len_target": 6016,
   "wiki_len_source": 46373,
   "gap": 0.87,
@@ -634,10 +634,10 @@
   "niche": "domótica",
   "en": "home automation",
   "breadth": 58,
-  "pageviews_90d": 4147,
+  "pageviews_90d": 4162,
   "wiki_len_target": 23757,
-  "wiki_len_source": 25975,
-  "gap": 0.085,
+  "wiki_len_source": 26003,
+  "gap": 0.086,
   "sample_queries": [
    "como funciona la domótica en una casa",
    "como instalar domótica",
@@ -655,7 +655,7 @@
    "domotica mejores marcas",
    "domotica que es ejemplos"
   ],
-  "score": 42.8
+  "score": 42.9
  },
  {
   "niche": "adiestramiento de perros",
@@ -688,9 +688,9 @@
   "niche": "bicicleta mantenimiento",
   "en": "bike maintenance",
   "breadth": 19,
-  "pageviews_90d": 8058,
+  "pageviews_90d": 7934,
   "wiki_len_target": 66328,
-  "wiki_len_source": 89835,
+  "wiki_len_source": 89853,
   "gap": 0.262,
   "sample_queries": [
    "base para bicicleta mantenimiento",
@@ -715,10 +715,10 @@
   "niche": "organización del hogar",
   "en": "home organization",
   "breadth": 12,
-  "pageviews_90d": 7989,
+  "pageviews_90d": 7475,
   "wiki_len_target": 27665,
-  "wiki_len_source": 40387,
-  "gap": 0.315,
+  "wiki_len_source": 40539,
+  "gap": 0.318,
   "sample_queries": [
    "app para organización del hogar",
    "organizacion del hogar consejos",
@@ -739,7 +739,7 @@
   "niche": "dibujo digital",
   "en": "digital drawing",
   "breadth": 57,
-  "pageviews_90d": 2089,
+  "pageviews_90d": 2076,
   "wiki_len_target": 50019,
   "wiki_len_source": 38847,
   "gap": 0.0,
@@ -757,8 +757,8 @@
    "como practicar dibujo digital",
    "cuando se creo el dibujo digital",
    "dibujo digital",
-   "dibujo digital app",
-   "dibujo digital carrera"
+   "dibujo digital aplicado a la construcción",
+   "dibujo digital app"
   ],
   "score": 37.5
  },
@@ -766,7 +766,7 @@
   "niche": "fermentación casera",
   "en": "home fermentation",
   "breadth": 14,
-  "pageviews_90d": 6814,
+  "pageviews_90d": 6550,
   "wiki_len_target": 49420,
   "wiki_len_source": 21523,
   "gap": 0.0,
@@ -786,6 +786,6 @@
    "que es la fermentación casera",
    "valvula para fermentacion casera"
   ],
-  "score": 30.0
+  "score": 29.9
  }
 ]
