@@ -1,0 +1,32 @@
+{
+ "id": "20261214-082014-choose-niche",
+ "kind": "choose-niche",
+ "title": "Niş ve site adı seçimi",
+ "status": "success",
+ "started_at": "2026-12-14T08:20:14+00:00",
+ "finished_at": "2026-12-14T08:20:14+00:00",
+ "github_url": "https://github.com/ahmetgokhance/nis-site-ajanlar/actions/runs/49241831401",
+ "summary": {},
+ "error": "",
+ "steps": [],
+ "events": [
+  {
+   "t": "2026-12-14T08:20:14+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "Çalışma başladı: Niş ve site adı seçimi"
+  },
+  {
+   "t": "2026-12-14T08:20:14+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "niş zaten seçili: excel"
+  },
+  {
+   "t": "2026-12-14T08:20:14+00:00",
+   "agent": "pipeline",
+   "level": "info",
+   "msg": "Çalışma bitti"
+  }
+ ]
+}
